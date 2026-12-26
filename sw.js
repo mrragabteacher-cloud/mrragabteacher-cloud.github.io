@@ -1,4 +1,4 @@
-var CACHE = 'mr-ragab-v1';
+var CACHE = 'mr-ragab-v2';
 var ASSETS = [
   './',
   './index.html',
