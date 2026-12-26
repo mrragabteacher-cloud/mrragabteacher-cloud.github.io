@@ -7,15 +7,29 @@
 <meta name="description" content="The online test, homework and videos for Mr. Mohammed Ragab's English classes, Grade 7 to Grade 12.">
 <meta name="theme-color" content="#2E1654">
 <script>
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    window.__installEvent = e;
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbz-B1_12il7SCeDlcYstmNpxM6hMFASbXMpM36xu9dIK9avTeMjg9orTcFkacSHivPy0Q/exec';
+  var IS = { prompt: null, installed: false, standalone: false };
+  function renderInstall() {
     var b = document.getElementById('installBtn');
-    if (b) { b.hidden = false; var h = document.getElementById('hint'); if (h) h.style.display = 'none'; }
+    var h = document.getElementById('hint');
+    if (!b) return;
+    if (IS.standalone) { b.hidden = true; if (h) h.style.display = 'none'; return; }
+    if (IS.installed) { b.hidden = false; b.textContent = 'Open app'; if (h) h.style.display = 'none'; return; }
+    if (IS.prompt) { b.hidden = false; b.textContent = 'Install app'; if (h) h.style.display = 'none'; return; }
+    b.hidden = true; if (h) h.style.display = '';
+  }
+  IS.standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); IS.prompt = e; renderInstall();
   });
   window.addEventListener('appinstalled', function () {
-    var b = document.getElementById('installBtn'); if (b) b.hidden = true;
+    IS.installed = true; IS.prompt = null; renderInstall();
   });
+  if (navigator.getInstalledRelatedApps) {
+    navigator.getInstalledRelatedApps().then(function (apps) {
+      if (apps && apps.length) { IS.installed = true; renderInstall(); }
+    }).catch(function () {});
+  }
 </script>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -47,7 +61,7 @@
   .btn2:active{transform:translateY(1px)}
   .sub{margin:18px 0 0;font-size:14.5px;color:rgba(255,255,255,.72);line-height:1.5}
   .hint{margin:26px 0 0;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.5}
-  @media (display-mode:standalone){.hint{display:none}}
+  @media (display-mode:standalone){.hint{display:none}.btn2{display:none}}
   @media (min-width:820px){
     .logo{width:150px;height:150px;border-radius:32px}
     h1{font-size:36px}.role{font-size:15px}.btn{min-height:70px;font-size:22px;max-width:340px;margin:0 auto}
@@ -73,11 +87,14 @@
   }
   var ib = document.getElementById('installBtn');
   if (ib) ib.addEventListener('click', function () {
-    if (!window.__installEvent) return;
-    window.__installEvent.prompt();
-    window.__installEvent = null;
-    ib.hidden = true;
+    if (IS.installed) { window.location.href = APP_URL; return; }
+    if (IS.prompt) {
+      IS.prompt.prompt();
+      IS.prompt = null;
+      renderInstall();
+    }
   });
+  renderInstall();
 </script>
 </body>
 </html>
