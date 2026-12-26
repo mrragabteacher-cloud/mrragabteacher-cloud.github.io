@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr. Mohammed Ragab - Online Test</title>
+<meta name="description" content="The online test, homework and videos for Mr. Mohammed Ragab's English classes, Grade 7 to Grade 12.">
+<meta name="theme-color" content="#2E1654">
+<script>
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    window.__installEvent = e;
+    var b = document.getElementById('installBtn');
+    if (b) { b.hidden = false; var h = document.getElementById('hint'); if (h) h.style.display = 'none'; }
+  });
+  window.addEventListener('appinstalled', function () {
+    var b = document.getElementById('installBtn'); if (b) b.hidden = true;
+  });
+</script>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mr. Ragab">
+<style>
+  :root{--purple:#2E1654;--purple2:#3D1E6E;--gold:#D3AF37;--gold2:#E8C55A;--ink:#241141}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(120% 80% at 50% 0%,#3D1E6E 0%,#2E1654 55%,#221040 100%);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    padding:28px 20px calc(28px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+  main{width:100%;max-width:430px;text-align:center}
+  .logo{width:128px;height:128px;border-radius:28px;display:block;margin:0 auto 22px;
+    box-shadow:0 14px 34px rgba(0,0,0,.38),0 0 0 1px rgba(211,175,55,.35);background:var(--purple)}
+  h1{margin:0;font-size:29px;line-height:1.18;letter-spacing:-.2px;font-weight:800}
+  .role{margin:9px 0 0;font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .rule{width:74px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin:22px auto 26px;opacity:.95}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:18px 22px;
+    border-radius:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);
+    font-size:20px;font-weight:800;text-decoration:none;letter-spacing:.2px;
+    box-shadow:0 12px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.45);-webkit-tap-highlight-color:transparent}
+  .btn:active{transform:translateY(1px);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  .btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:14px 0 0;padding:14px 20px;border-radius:14px;background:transparent;border:1.5px solid rgba(211,175,55,.55);color:var(--gold2);font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn2:active{transform:translateY(1px)}
+  .sub{margin:18px 0 0;font-size:14.5px;color:rgba(255,255,255,.72);line-height:1.5}
+  .hint{margin:26px 0 0;font-size:12.5px;color:rgba(255,255,255,.5);line-height:1.5}
+  @media (display-mode:standalone){.hint{display:none}}
+  @media (min-width:820px){
+    .logo{width:150px;height:150px;border-radius:32px}
+    h1{font-size:36px}.role{font-size:15px}.btn{min-height:70px;font-size:22px;max-width:340px;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-192.png" alt="Mr. Mohammed Ragab logo" width="128" height="128">
+  <h1>Mr. Mohammed Ragab</h1>
+  <p class="role">English Language Expert &amp; Consultant</p>
+  <div class="rule"></div>
+  <a class="btn" id="open" href="https://script.google.com/macros/s/AKfycbz-B1_12il7SCeDlcYstmNpxM6hMFASbXMpM36xu9dIK9avTeMjg9orTcFkacSHivPy0Q/exec">Start the quiz</a>
+  <button class="btn2" id="installBtn" hidden>Install app</button>
+  <p class="sub">Grades 7 to 12 &middot; Tests, homework and videos</p>
+  <p class="hint" id="hint">Tip: use your browser menu and choose <b>Install app</b> (or <b>Add to Home Screen</b>) to keep it one tap away.</p>
+</main>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+  var ib = document.getElementById('installBtn');
+  if (ib) ib.addEventListener('click', function () {
+    if (!window.__installEvent) return;
+    window.__installEvent.prompt();
+    window.__installEvent = null;
+    ib.hidden = true;
+  });
+</script>
+</body>
+</html>
