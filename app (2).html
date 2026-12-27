@@ -1,0 +1,429 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Mr. Mohammed Ragab - Online Test</title>
+<meta name="theme-color" content="#3A1359">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MR English">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>:root{--purple:#3A1359;--purple2:#260D3D;--gold:#D4AF37;--gold2:#F0D77B;--ink:#1d1d1f;--muted:#6b6b73;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#F6F4F8;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+.top{background:linear-gradient(160deg,var(--purple2),var(--purple));color:#fff;padding:18px 18px 22px;text-align:center;border-bottom:4px solid var(--gold)}
+.logo{width:74px;height:74px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#fff;margin-bottom:10px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px;color:#fff;margin:0}
+.tag{font-size:13px;color:var(--gold2);margin-top:4px;letter-spacing:.3px}
+.wrap{flex:1;padding:20px 16px 8px;max-width:560px;margin:0 auto;width:100%}
+h1{font-size:24px;line-height:1.3;margin:6px 0 18px;color:var(--purple)}
+h2{font-size:18px;margin:22px 0 10px;color:var(--purple)}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(58,19,89,.10);border:1px solid #ece7f1}
+input[type=text]{width:100%;font-size:20px;padding:16px 14px;border:2px solid #ddd6e6;border-radius:14px;outline:none;background:#fbfafd}
+input[type=text]:focus{border-color:var(--gold);background:#fff}
+button{font-family:inherit;font-size:20px;font-weight:700;border-radius:16px;border:none;padding:18px 16px;width:100%;cursor:pointer}
+.btn{background:var(--purple);color:#fff;margin-top:16px;box-shadow:0 3px 10px rgba(38,13,61,.18)}
+.btn:disabled{background:#c9c2d3;box-shadow:none;color:#f3f0f6}
+.opt{background:#fff;border:2px solid #e3dcec;color:var(--ink);text-align:left;margin-bottom:12px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:19px;line-height:1.35;padding:16px}
+.opt .k{flex:0 0 34px;height:34px;border-radius:50%;background:#f2edf7;color:var(--purple);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.opt.sel{border-color:var(--gold);background:#fffdf3}
+.opt.sel .k{background:var(--gold);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border:2px solid #e3dcec;border-radius:16px;padding:18px 12px;font-size:19px;font-weight:700;color:var(--purple);text-align:center;cursor:pointer}
+.tile small{display:block;font-weight:600;color:var(--muted);font-size:13px;margin-top:6px;line-height:1.3}
+.tile.on{border-color:var(--gold);background:#fffdf3;box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.tile.tips{background:var(--purple);color:var(--gold2);border-color:var(--purple);box-shadow:0 4px 0 var(--purple2)}
+.prog{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:10px}
+.bar{height:8px;border-radius:8px;background:#e8e2ef;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--gold));width:0}
+.qtext{font-size:22px;font-weight:800;line-height:1.45;color:var(--ink);margin:0 0 20px}
+.score{font-size:54px;font-weight:900;color:var(--purple);line-height:1;margin:6px 0}
+.score span{font-size:24px;color:var(--muted);font-weight:800}
+.muted{color:var(--muted);font-size:16px}
+.wrong{list-style:none;padding:0;margin:12px 0 0}
+.wrong li{background:#fdf7e8;border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:16px;line-height:1.4}
+.foot{background:var(--purple2);color:#cfc3dd;padding:16px 14px 22px;text-align:center;font-size:14px;margin-top:20px}
+.foot a{color:var(--gold2);text-decoration:none;display:inline-block;margin:6px 10px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid #eee;text-align:left}
+th{background:var(--purple);color:#fff;font-size:13px}
+.rlist{display:flex;flex-direction:column}
+.rrow{display:flex;gap:10px;align-items:flex-start;padding:12px 10px;border-bottom:1px solid #eee}
+.rrow:last-child{border-bottom:0}
+.rmain{flex:1;min-width:0}
+.rname{font-weight:800;color:var(--purple);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rsub{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
+.rright{text-align:right;flex:0 0 auto;max-width:48%}
+.rscore{font-weight:800;color:#1d6b2f;font-size:16px}
+.rwrong{font-size:12px;color:#a3231f;font-weight:700;margin-top:3px;line-height:1.35}
+.contact{margin-top:16px;background:#fff;border:2px solid #e3dcec;border-radius:16px;padding:16px 14px;text-align:center}
+.contact h2{font-size:18px;margin:0 0 6px;color:var(--purple)}
+.contact p{margin:0 0 12px;font-size:15px;color:var(--muted);line-height:1.4}
+.wa{display:block;background:#25d366;color:#fff;text-decoration:none;border-radius:14px;padding:16px;font-size:18px;font-weight:800}
+.qrbox{margin:14px auto 0;width:230px;max-width:72vw}
+.qrbox img{width:100%;height:auto;display:block;margin:0 auto}
+.qrlab{font-size:14px;color:var(--muted);margin-top:8px;font-weight:700;line-height:1.35}
+.player{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:12px 0}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlist{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 18px}
+.vitem{background:#fff;border:2px solid #e3dcec;border-radius:14px;padding:14px;font-size:16px;font-weight:700;color:var(--purple);line-height:1.35;cursor:pointer}
+.vitem small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:4px}
+.comment{margin:12px 0 0;background:#fffdf3;border:2px solid var(--gold);border-radius:14px;padding:14px;font-size:18px;font-weight:800;color:var(--purple);line-height:1.4;text-align:center}
+.attempt{font-size:13px;color:var(--muted);margin-top:6px}
+.wrong li .qline{font-weight:800;color:var(--ink);margin-bottom:6px}
+.wrong li .yours{color:#a3231f;font-weight:700;font-size:15px}
+.wrong li .right{color:#1d6b2f;font-weight:700;font-size:15px;margin-top:2px}
+.book{font-size:15px;color:var(--muted);margin:14px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+.pill{display:inline-block;background:#f2edf7;color:var(--purple);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;margin:0 6px 6px 0}
+.hd{display:contents}
+.cset{margin:0 0 24px}
+.cset h2{font-size:19px;margin:0 0 12px;color:var(--purple);display:flex;align-items:baseline;gap:10px}
+.cset h2 span{font-size:13px;font-weight:700;color:var(--muted)}
+.cstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 14px}
+.cthumb{flex:0 0 62%;max-width:240px;scroll-snap-align:center;border-radius:16px;overflow:hidden;border:1px solid #e6dff0;background:#fff;box-shadow:0 6px 18px rgba(58,19,89,.10);cursor:pointer}
+.cstrip.a11 .cthumb{aspect-ratio:1/1}
+.cstrip.a45 .cthumb{aspect-ratio:4/5}
+.cthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cview{position:fixed;inset:0;background:rgba(18,7,30,.95);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.cview img{max-width:94vw;max-height:74vh;object-fit:contain;border-radius:12px;box-shadow:0 12px 44px rgba(0,0,0,.55)}
+.cview .cbar{display:flex;gap:10px;margin-top:14px}
+.cview .cbar button{background:#fff;color:var(--purple);border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:800;cursor:pointer}
+.cview .clbl{color:#e9e2f2;font-size:14px;font-weight:700;margin-top:12px}
+.cview .cclose{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;font-weight:800;cursor:pointer}
+.elgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}
+.elbtn{background:#fff;border:2px solid #e3dcec;border-radius:16px;padding:24px 14px;font-size:19px;font-weight:800;color:var(--purple);text-align:center;cursor:pointer;line-height:1.3}
+.elbtn small{display:block;font-weight:600;color:var(--muted);font-size:13px;margin-top:8px}
+.elbtn.s0{border-color:var(--purple);color:var(--purple)}
+.elbtn.s1{border-color:#B03A2E;color:#B03A2E}
+.elbtn.s2{border-color:#C8A02A;color:#8A6D1F}
+.elbtn.s3{border-color:#17706A;color:#17706A}
+.vitem.s0{border-left:4px solid var(--purple)}
+.vitem.s1{border-left:4px solid #B03A2E}
+.vitem.s2{border-left:4px solid #C8A02A}
+.vitem.s3{border-left:4px solid #17706A}
+.post{background:#fff;border:2px solid #e3dcec;border-radius:16px;overflow:hidden;margin:0 0 14px}
+.post img{width:100%;display:block;background:#f3eef8;min-height:60px}
+.pbody{padding:12px 14px 14px}
+.ptitle{font-weight:800;color:var(--purple);font-size:16px;line-height:1.3}
+.ptext2{font-size:14px;color:#3d2a55;line-height:1.45;margin-top:6px;white-space:pre-wrap}
+.pdate{font-size:12px;color:var(--muted);font-weight:700;margin-top:8px}
+.wrow{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.winput{width:74px;padding:9px 10px;font-size:16px;border:2px solid #e3dcec;border-radius:10px;font-family:inherit}
+.wof{font-size:13px;color:var(--muted);font-weight:700}
+.wsave,.wcopy{padding:9px 12px;border-radius:10px;border:0;background:var(--purple);color:#fff;font-weight:800;font-size:14px;font-family:inherit}
+.wcopy{background:#e8e2ef;color:var(--purple)}
+.wfinal{font-size:12.5px;color:#1d6b2f;font-weight:800;margin-top:6px}
+.wm{display:none}
+@media (min-width:820px){
+.wm{display:block;position:fixed;bottom:96px;left:50%;transform:translateX(-50%);width:min(19vw,220px);opacity:.06;pointer-events:none;z-index:0;mix-blend-mode:multiply}
+.top,.wrap,.foot{position:relative;z-index:1}
+.wm img{width:100%;height:auto;display:block;border-radius:50%}
+.top{padding:26px 40px 24px;text-align:left;box-shadow:0 6px 24px rgba(38,13,61,.25)}
+.hd{display:flex;align-items:center;gap:24px;max-width:900px;margin:0 auto;width:100%}
+.ht{flex:1}
+.logo{width:96px;height:96px;flex:0 0 96px;margin-bottom:0;border-width:3px}
+.brand{font-size:34px;color:var(--gold2);letter-spacing:.4px}
+.tag{font-size:17px;margin-top:6px;padding-bottom:12px;border-bottom:3px solid var(--gold)}
+.wrap{max-width:900px;padding:34px 28px 14px}
+h1{font-size:32px}
+h2{font-size:21px}
+.card{padding:28px 30px}
+.qtext{font-size:26px}
+.opt{font-size:21px;padding:20px}
+.grid{grid-template-columns:1fr 1fr 1fr;gap:14px}
+.vlist{grid-template-columns:1fr 1fr;gap:12px}
+.elgrid{grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px}
+.cthumb{flex:0 0 22%;max-width:230px}
+.score{font-size:64px}
+}</style></head><body>
+<div class="wm" aria-hidden="true"><img src="icon-192.png" alt=""></div><div class="top"><div class="hd"><img class="logo" src="icon-192.png" alt="MR"><div class="ht"><div class="brand">Mr. Mohammed Ragab</div><div class="tag">English Language Expert &amp; Consultant</div></div></div></div>
+<div class="wrap" id="app"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div><div class="foot"><div style="margin-bottom:6px;color:#fff;font-weight:800">Mr. Mohammed Ragab</div><a href="https://youtube.com/@mrragab.english" target="_blank">YouTube</a><a href="https://www.instagram.com/mrragabenglish" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597899080130" target="_blank">Facebook</a><a href="https://wa.me/201004269559" target="_blank">WhatsApp</a></div><script>
+var MRAPI='https://script.google.com/macros/s/AKfycbz-B1_12il7SCeDlcYstmNpxM6hMFASbXMpM36xu9dIK9avTeMjg9orTcFkacSHivPy0Q/exec';
+(function(){var n=0;
+function call(name,args,ok,fail){var id='mrcb'+(++n);var s=document.createElement('script');var done=false;
+function cleanup(){if(done)return;done=true;try{delete window[id];}catch(e){}if(s.parentNode)s.parentNode.removeChild(s);}
+var t=setTimeout(function(){cleanup();if(fail)fail(new Error('timeout'));},25000);
+window[id]=function(d){clearTimeout(t);cleanup();if(ok)ok(d);};
+s.onerror=function(){clearTimeout(t);cleanup();if(fail)fail(new Error('network'));};
+s.src=MRAPI+'?api='+encodeURIComponent(name)+'&cb='+id+'&args='+encodeURIComponent(JSON.stringify(args||[]));
+document.head.appendChild(s);}
+function Runner(){this.ok=null;this.fail=null;}
+Runner.prototype.withSuccessHandler=function(f){this.ok=f;return this;};
+Runner.prototype.withFailureHandler=function(f){this.fail=f;return this;};
+var r=new Runner();
+['getUnits','getHomeworkUnits','getQuiz','submitResult','getGradeFiles','teacherAnswers','teacherView','setWritten','deleteResultRow','getFeed'].forEach(function(name){r[name]=function(){var a=[].slice.call(arguments);var ok=r.ok,fail=r.fail;r.ok=null;r.fail=null;call(name,a,ok,fail);};});
+window.google={script:{run:r}};})();
+</script><script>window.WA_LINK='https://wa.me/201004269559';window.QR_B64='iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMCAIAAABGWwIdAAAFt0lEQVR42u3d0VEcMRBFUY9rvknDWTh4snAaTkBEADVg0e7XOicAdqRZbmk/unSttX4AdPXTFgAiBSBSgEgBiBSASAEiBSBSgEgBiBSASAEiBSBSgEgBiBSASAEiBSBSgEgBiBSASAEiBSBSgEgBiBSASAEiBSBSACIFiBSASAEiBSBSACIFiBSASAEiBSBSACIFiBSASAEiBSBSACIFiBSASAEiBdDX3e2Bfr38PvZl/Pn7WraHTz6r29/ptnbfQycpAJECRApApACRAhApAJECRApApACRAhApgHfciQ/dbbboiV2zYJVzcCe/L99DJykAkQJECkCkAJECECkAkQJECkCkAEQKECmAf3BPXVjljNLU2bRd+9ztTj3fQycpAJECRApApABEChApAJECRApApABEChApgG9224IzVc6U7fqsk2cknaQARApApACRAhApAJECRApApACRAhApAJECopjdC/Nkfq1yVm7XXXiVs4Q4SQGIFCBSACIFIFKASAGIFCBSACIFIFKASAF8s7Gze+5o876sy0kKQKQAkQIQKQCRAkQKQKQARAoQKQCRAkQK4D+JnN07+Y62qffcVa5r1zyduwKdpABEChApAJECRApApABEChApAJECRApApADeca217EKQytk0cJICEClApABEChApAJECEClApABEChApAJEC+JJ29+5NnU3rdh9c5R5OvSsw8f6+xP8dJylApABEChApAJECEClApABEChApAJECECkgULvZvW7za7vmqnZ9VuUzV6596ncMJylApABECkCkAJECEClApABECkCkAJECECngSNdaq9UDJc5DdbszrttMYuV7nzqXl/hOnaQAP/cARApApACRAhApQKQARApApACRAhAp4GB34kNX3mE39ZlPnjc8eY4ycTbWSQoQKQCRAkQKQKQARAoQKQCRAkQKQKQARAoI1G52r3I2bZfKeajEubOpM2WJ31UnKQCRAkQKQKQARAoQKQCRAkQKQKQARAoQKYAS7Wb3KmfBut2Jtmt/6PMuus2QJs4JOkkBIgUgUoBIAYgUgEgBIgUgUoBIAYgUgEgBge6pC6ucUaqcJax8nm5rf/J3ps5aTp03dJIC/NwDEClApABECkCkAJECECkAkQJECkCkgKHGzu51m5nqdv9a5Wcl3m+4S+VMYuU+O0kBiBQgUgAiBYgUgEgBiBQgUgAiBYgUgEgBfOjoe/d2zTF1m4fqdkdb5V1v3d6F2UYnKcDPPQCRAhApQKQARAoQKQCRAhApQKQARAo40rXWsgtBEu9Nq5zvq5wT3PW+EufpnKQARAoQKQCRAkQKQKQARAoQKQCRAkQKQKQAPtTu3r3E2bRdnsxwVd7RtuuZK/9O5fcwceYucV1OUoCfewAiBYgUgEgBiBQgUgAiBYgUgEgBiBQQ6E586KkzU/bZ2q3LSQoQKQCRAkQKQKQARAoQKQCRAkQKQKQARAoY4Z66sMS7505+F5X3CSbOUU69B9BJChApAJECRApApABEChApAJECEClApABEChjqtgVnqpyVO3kPE99XtxlAJynAzz0AkQJECkCkAEQKECkAkQJECkCkAEQKCGR271CJ97hNvVeucuYucR7TSQoQKQCRAkQKQKQARAoQKQCRAkQKQKQARAoINHZ2b+qc1661d5vh2jVLmDgHd/J31UkKECkAkQJECkCkAEQKECkAkQIQKUCkAEQKGCpydi/x7rBua981m5Y4d9Zt7VP32UkKECkAkQIQKUCkAEQKECkAkQIQKUCkAEQKONi11rILgJMUgEgBIgUgUgAiBYgUgEgBIgUgUgAiBYgUgEgBIgUgUgAiBYgUgEgBIgUgUgAiBYgUgEgBIgUgUgAiBYgUgEgBiBQgUgAiBYgUgEgBiBQgUgAiBYgUgEgBiBQgUgAiBYgUgEgBiBQgUgAiBYgUgEgBfN4bgtFwNWl7UNAAAAAASUVORK5CYII=';window.BANDS=[[25,25,'Full marks. Nothing to fix, you know this unit.'],[21,24,'Strong. One or two small things to tighten and you are there.'],[16,20,'Solid work. The questions below are where the marks went.'],[11,15,'Halfway there. Go back to the unit sheet and the video, then try again.'],[0,10,'Do not worry about the score. Watch the unit video, then take the test again.']];window.__VIDEOS__={"7":{"units":[{"id":"SHyiOPH9k3k","t":"Unit 1 Life in a Digital World"},{"id":"k1vFVPG8fug","t":"Unit 2 Learning to Learn"},{"id":"JKaB3lGuuGI","t":"Unit 2 Learning to Learn"},{"id":"Dy50XHzlj1U","t":"Unit 3 Role Models"},{"id":"qDQlKdXg95M","t":"Unit 4 Smart Choices"},{"id":"eV7SU6jdWJU","t":"Unit 4 Smart Choices"},{"id":"icZ5E4CUe9Q","t":"Unit 5 Future Dreams"},{"id":"REuMDyzJnRc","t":"Unit 5 | Future Dreams"},{"id":"Zbeu29zcOdU","t":"Unit 6 Global Citizens"}],"story":[{"name":"The Dream Team","items":[{"id":"fOsoyOmQG5g","t":"Chapter One: Never Give Up"},{"id":"oWwQ8xTP4dQ","t":"Chapter Two: Does Lily feel shy now?"},{"id":"tK8nwsIVRqs","t":"Chapter Three: A Team of Tomorrow"}]},{"name":"The Magic Classroom","items":[{"id":"-SLjM8ysQ18","t":"Chapter One: The First Challenge | The Magic Classroom"},{"id":"-44hpHNDTxY","t":"Chapter Two: The Power of Unity"},{"id":"UCfAXsNEGEQ","t":"Chapter Three: The Greatest Lessons"}]}]},"8":{"units":[{"id":"UcFS1gFzF-U","t":"Unit 1 Gen Alpha"},{"id":"5zgy5Csjvgk","t":"Unit 1 Gen Alpha | Listening"},{"id":"CrWXXcdY6fk","t":"Unit 2 My Digital Footprint"},{"id":"Qfo0ifwbNGg","t":"Unit 2 | My Digital Footprint"},{"id":"OSFK6O9BMC0","t":"Unit 3 Facing Challenges"},{"id":"FjeiDlQQSqc","t":"Unit 4 Art and Expression"},{"id":"ReYCsEJabD8","t":"Unit 5 Around the World"},{"id":"kBW8Z4o0vOw","t":"Unit 6 Young Innovators"},{"id":"_hoEJrvgAAg","t":"Unit 6 | Lesson 3: A Man of Impact"}],"story":[{"name":"The Adventure of the Hidden Island","items":[{"id":"shOQnZ1K6-8","t":"Chapter One: Different, but connected | The Adventure of the Hidden Island"},{"id":"vN0ayyF7OdM","t":"Chapter Two: Freedom and Friendship | The Adventure of the Hidden Island"},{"id":"XSS99pL5Tgs","t":"Chapter Three: Teamwork | The Adventure of the Hidden Island"}]},{"name":"The Little Inventor","items":[{"id":"AT0Tk7GSTQ8","t":"Chapter One: The Creative Fair | The Little Inventor"},{"id":"8tnRzu8dV6g","t":"Chapter Two: Never Stop Trying | The Little Inventor"},{"id":"yOs4bAuyrPU","t":"Chapter Three: Inspiring Success | The Little Inventor"}]}]},"9":{"units":[{"id":"8hlhLjipz3o","t":"Personal Identity | Unit 1 | First Term Revision"},{"id":"SjudmXNytlY","t":"Unit 1 Personal Identity"},{"id":"RE8x8OZYW20","t":"Unit 1 Personal Identity | Revision: Vocabulary, Present Perfect & Writing"},{"id":"RbtIzjlCe6Y","t":"Unit 2 Communication with Family and Friends"},{"id":"S5qEpYHKoLM","t":"Unit 3 Artificial Intelligence"},{"id":"Zp47kYDuVqM","t":"Unit 4 Screen Time"},{"id":"p2WE2BsgbZo","t":"Unit 5 Design Thinking"},{"id":"l2ls3KgHGGk","t":"Unit 6 Stories"},{"id":"bpxflD6Ni8o","t":"Unit 6 | Lesson 4: Looking Forward"}],"story":[{"name":"The School Garden Project","items":[{"id":"O6SDMOeZ6Dw","t":"Chapter One: A New Challenge | The School Garden Project"},{"id":"Ll6fXG8aiQ8","t":"Chapter Two: Taking Initiative and Building a Team"},{"id":"1fPWsiRpy3M","t":"Chapter Three: Facing Problems with Determination"},{"id":"_8LBNrf7ayk","t":"Chapter Four: Growing Success | The School Garden Project"},{"id":"Gb1Gtc8FuHM","t":"Chapter Five: The Impact of Growth | The School Garden Project"},{"id":"EOqKI7vMS-Y","t":"Chapter Six: Looking Forward | The School Garden Project"}]}]},"10":{"units":[{"id":"zaq57Spbp9s","t":"Unit 1 Egypt's Heritage"},{"id":"qJeC6cQ9Tlw","t":"Unit 2 Hands Help, Hearts Care"},{"id":"nENh57Ntr_8","t":"Unit 3 Truth Vs. Lies"},{"id":"qXshV_AjqLo","t":"Unit 4 Save and Shine"},{"id":"OSGsVPjV3tI","t":"Unit 5 Using Technology at School"},{"id":"6B1QuECtTQs","t":"Unit 6 Job Hunting"}],"story":[{"name":"The Old Man and the Sea","items":[{"id":"-JyX-xnZLdU","t":"Chapter One: The Old Man and His Luck | The Old Man and the Sea"},{"id":"yTKyvoyWAsw","t":"Chapter Two: Preparing for the Great Day | The Old Man and the Sea"},{"id":"j565ZhIvmAI","t":"Chapter Three: The Big Fish Bites | The Old Man and the Sea"},{"id":"PTEtih3GtjY","t":"Chapter Four: A Battle of Strength and Will | The Old Man and the Sea"},{"id":"ml-B5AKdZ6k","t":"Chapter Five: The Great Marlin Revealed | The Old Man and the Sea"},{"id":"qbf3kUOUeY4","t":"Chapter Six | The Old Man and the Sea"}]}]},"11":{"units":[{"id":"1MSU4S7GJWU","t":"Unit 1 Living Well in a Complex World"},{"id":"cxHBW9ZaLuk","t":"Unit 2 Leisure Time"},{"id":"6Sv8-MGYprE","t":"Unit 3 Echoes of the Past"}],"story":[{"name":"The Lost World","items":[{"id":"yNT_L1HvG3M","t":"Chapter 1: A Dream of Adventure | The Lost World"},{"id":"eD-EMOf3hDA","t":"Chapter 2: Professor Challenger's Secret (Part 1) | The Lost World"},{"id":"f5_K3VT1gvQ","t":"Chapter 2: Professor Challenger's Secret (Part 2) | The Lost World"},{"id":"qhUpzdjVjqQ","t":"Chapter 3: The Expedition Is Chosen (Part 1) | The Lost World"},{"id":"RDePZnUf5p8","t":"Chapter 3: The Expedition Is Chosen (Part 2) | The Lost World"},{"id":"rGPEPyWztvo","t":"Chapter 4: Into the Unknown (Part 1) | The Lost World"},{"id":"hAnIy5TSSWE","t":"Chapter 4: Into the Unknown (Part 2) | The Lost World"}]}],"jre":[{"t":"JRE · Part 1 — Baccalaureate questions","d":"1Aov456prLmOq5E3ZaMAJheF9mggJROF9"},{"t":"JRE · Part 2 — Baccalaureate questions","d":"1F-A-iO01dJRM-v01u_-QFDf46ogkynDX"}]},"12":{"units":[{"id":"XdeVX1YRfP8","t":"Unit 1 Inside the World of Care"},{"id":"Ev_DT1veHGg","t":"Unit 1 Inside the World of Care | Student Video (Think-pause)"},{"id":"TW-JkGy8d2Q","t":"Unit 2 The Power of Machines"},{"id":"ZaOTozZ2RDM","t":"Unit 2 The Power of Machines"},{"id":"qYIs-YLqH-o","t":"Unit 3 Protect Nature Protect Future"},{"id":"IGjVyZRMqYo","t":"Unit 4 Marine Life"},{"id":"bZI7t4j7VfY","t":"Unit 5 From Muscles to Mindset"},{"id":"59OLhLJVFf0","t":"Unit 6 Let's Hang Out"}],"story":[{"name":"The Count of Monte Cristo","items":[{"id":"o9y-iGCwHro","t":"Chapter One: The Arrival at Marseilles | The Count of Monte Cristo"},{"id":"dqgnF4Kse-Q","t":"Chapter Two: A Treacherous Plot | The Count of Monte Cristo"},{"id":"Aib1Eu9YsY8","t":"Chapter Three: Betrayal and Arrest | The Count of Monte Cristo"},{"id":"Y_1kMbvuFTA","t":"Chapter 4 | The Count of Monte Cristo"},{"id":"WsGarDVPAIs","t":"Chapter 5: A Ray of Hope (Full) | The Count of Monte Cristo"},{"id":"Qeyey1Ctstc","t":"Chapter 6: The Secret of the Treasure | The Count of Monte Cristo"}]}]}};window.__EL__={"series": [{"name": "Exam Trap", "items": [{"id": "955eGNoxh8U", "t": "Read the Instruction Twice: Limit Words | Exam Trap Day 20"}, {"id": "q8g6H2TYNE8", "t": "Mixed Conditionals: If I Had Studied Medicine | Exam Trap Day 19"}, {"id": "ZyDQYrh5lCg", "t": "The Topic Sentence: One Sentence Carries the Point | Exam Trap Day 18"}, {"id": "2ZFrZwK5SiY", "t": "Reported Questions: She Asked Where I Lived | Exam Trap Day 17"}, {"id": "QluHdNUdbGY", "t": "Reported Speech: He Said He Was Tired | Exam Trap Day 16"}, {"id": "0bbI5KvJvHw", "t": "Affect vs Effect, Advice vs Advise | Exam Trap Day 15"}, {"id": "8QEAjDldgEE", "t": "Past Simple vs Past Continuous | Exam Trap Day 14"}, {"id": "y09NUVlYAHY", "t": "The Five-Minute Revision Routine | Exam Trap Day 13"}, {"id": "ycmP63Iuk-M", "t": "The Third Conditional | Exam Trap Day 12"}, {"id": "UVgWI83-Roc", "t": "Linking Words That Lift a Paragraph | Exam Trap Day 11"}, {"id": "fmkP9MD-y4U", "t": "He Is Said To Be Rich: The Impersonal Passive | Exam Trap Day 10"}, {"id": "kU1uvf_oucg", "t": "One Comma, Two Meanings: Relative Clauses | Exam Trap Day 9"}, {"id": "LxdxPQpqIhk", "t": "Rise or Raise, Lie or Lay | Exam Trap Day 8"}, {"id": "iO0PEqilGQg", "t": "The Three-Step Grammar Question | Exam Trap Day 6"}, {"id": "e6QMegPYLdU", "t": "First and Second Conditionals | Exam Trap Day 5"}, {"id": "DQaOAUziVjU", "t": "The Opinion Essay in Four Paragraphs | Exam Trap Day 4"}, {"id": "0tt5i-ZWLuo", "t": "Present Simple vs Present Continuous | Exam Trap Day 7"}, {"id": "QM38h2Tp6cs", "t": "Built, Not Build: The Passive in Three Steps | Exam Trap Day 3"}, {"id": "3jyhvm8tzjs", "t": "Exam Trap day two, 50 seconds. although, despite, however."}, {"id": "a8ZaCj7aJBU", "t": "Look Forward to MEETING, Never “Meet” | Exam Trap Day 1"}]}, {"name": "Fix It", "items": [{"id": "WKm6XSVvQXQ", "t": "In, On, At? Fix It in 60 Seconds | English Tip 7 #Shorts"}, {"id": "nLn1AIX0JbU", "t": "Word Stress: PREsent or preSENT? | English Tip 4 #Shorts"}, {"id": "5svM4-jCrT0", "t": "The or No The? Fix It in 60 Seconds | English Tip 2 #Shorts"}, {"id": "CBBWm1aKIa0", "t": "Since or For? Fix It in 60 Seconds | English Tip 3 #Shorts"}]}, {"name": "Say it right", "items": [{"id": "UxDB-UHfbyQ", "t": "Say it right | determine"}, {"id": "9-JKuVC682w", "t": "Say it right | recipe"}, {"id": "m6jRnrYdR50", "t": "Say it right | subtle"}]}]};window.__CARDS__={"sets":[{"name":"Idioms","aspect":"1:1","cards":[{"t":"https://lh3.googleusercontent.com/d/1BWe4NbRrP8-LWlXWXQ7A1afIpcfNNqsJ=w400","f":"https://lh3.googleusercontent.com/d/1BWe4NbRrP8-LWlXWXQ7A1afIpcfNNqsJ=w1200"},{"t":"https://lh3.googleusercontent.com/d/18w1iGUZn_TGc0qzi13HGr4GwUE-xD_cp=w400","f":"https://lh3.googleusercontent.com/d/18w1iGUZn_TGc0qzi13HGr4GwUE-xD_cp=w1200"},{"t":"https://lh3.googleusercontent.com/d/18iEspKtamtgkOxznOCk8v23hG-LGmgAE=w400","f":"https://lh3.googleusercontent.com/d/18iEspKtamtgkOxznOCk8v23hG-LGmgAE=w1200"},{"t":"https://lh3.googleusercontent.com/d/1IjbMYY_cx-AY4kILRSJiciFZaOvPHXOC=w400","f":"https://lh3.googleusercontent.com/d/1IjbMYY_cx-AY4kILRSJiciFZaOvPHXOC=w1200"},{"t":"https://lh3.googleusercontent.com/d/1k3UnwoLaaLdTrfrpy692PyhWxxTEhDqI=w400","f":"https://lh3.googleusercontent.com/d/1k3UnwoLaaLdTrfrpy692PyhWxxTEhDqI=w1200"},{"t":"https://lh3.googleusercontent.com/d/1smqQ3DLufL4Ciypx7_epX-vfkQ32vYma=w400","f":"https://lh3.googleusercontent.com/d/1smqQ3DLufL4Ciypx7_epX-vfkQ32vYma=w1200"},{"t":"https://lh3.googleusercontent.com/d/1RgKmTkqnK7H3A-RTMmdtqkfpkqpQIsVT=w400","f":"https://lh3.googleusercontent.com/d/1RgKmTkqnK7H3A-RTMmdtqkfpkqpQIsVT=w1200"},{"t":"https://lh3.googleusercontent.com/d/1x8agYj2YPsTcxaC2d-uVgW_qVM7FHQNH=w400","f":"https://lh3.googleusercontent.com/d/1x8agYj2YPsTcxaC2d-uVgW_qVM7FHQNH=w1200"},{"t":"https://lh3.googleusercontent.com/d/1khVHwmmrPVjGfs07oHWf3JwStcF6FjWG=w400","f":"https://lh3.googleusercontent.com/d/1khVHwmmrPVjGfs07oHWf3JwStcF6FjWG=w1200"},{"t":"https://lh3.googleusercontent.com/d/1K9oKLQJSPhR669IPkrm9lalNvjAu3O66=w400","f":"https://lh3.googleusercontent.com/d/1K9oKLQJSPhR669IPkrm9lalNvjAu3O66=w1200"},{"t":"https://lh3.googleusercontent.com/d/1Y7imRbfmkmnV6-hUWOmGYjYVHmcGfE9l=w400","f":"https://lh3.googleusercontent.com/d/1Y7imRbfmkmnV6-hUWOmGYjYVHmcGfE9l=w1200"},{"t":"https://lh3.googleusercontent.com/d/1mGd8bs8J4dbPgjgwVbE3_kvZdmu92yQV=w400","f":"https://lh3.googleusercontent.com/d/1mGd8bs8J4dbPgjgwVbE3_kvZdmu92yQV=w1200"},{"t":"https://lh3.googleusercontent.com/d/14MokdEBZt_6gYDKvpICWted_vpc376DZ=w400","f":"https://lh3.googleusercontent.com/d/14MokdEBZt_6gYDKvpICWted_vpc376DZ=w1200"},{"t":"https://lh3.googleusercontent.com/d/1w2aNbKtGXzcexfOnn2KJzY7nY9fPNAtx=w400","f":"https://lh3.googleusercontent.com/d/1w2aNbKtGXzcexfOnn2KJzY7nY9fPNAtx=w1200"},{"t":"https://lh3.googleusercontent.com/d/19ntR8ld6v3REzEkGF7-3u2unr3eRumBg=w400","f":"https://lh3.googleusercontent.com/d/19ntR8ld6v3REzEkGF7-3u2unr3eRumBg=w1200"},{"t":"https://lh3.googleusercontent.com/d/1CcaHPLSY42b2FG59aFLCrrONiEsOLtWj=w400","f":"https://lh3.googleusercontent.com/d/1CcaHPLSY42b2FG59aFLCrrONiEsOLtWj=w1200"},{"t":"https://lh3.googleusercontent.com/d/1BFUkmLgAyxLPdYSrOUIpiihzkzNHZOqt=w400","f":"https://lh3.googleusercontent.com/d/1BFUkmLgAyxLPdYSrOUIpiihzkzNHZOqt=w1200"},{"t":"https://lh3.googleusercontent.com/d/1GGUF6O3tcKd-fcn-qoVhcRTTBWO6IPq1=w400","f":"https://lh3.googleusercontent.com/d/1GGUF6O3tcKd-fcn-qoVhcRTTBWO6IPq1=w1200"},{"t":"https://lh3.googleusercontent.com/d/1PxjiLynVxDyMYOjsHLoQJyuKKA0GQ4Uq=w400","f":"https://lh3.googleusercontent.com/d/1PxjiLynVxDyMYOjsHLoQJyuKKA0GQ4Uq=w1200"},{"t":"https://lh3.googleusercontent.com/d/19b7EDfO2b_VDC1-Nc2K2EB_3L8umvGUQ=w400","f":"https://lh3.googleusercontent.com/d/19b7EDfO2b_VDC1-Nc2K2EB_3L8umvGUQ=w1200"},{"t":"https://lh3.googleusercontent.com/d/1jn0mFBJQ4kxFOTlwlnf6J3Ff74HiUggV=w400","f":"https://lh3.googleusercontent.com/d/1jn0mFBJQ4kxFOTlwlnf6J3Ff74HiUggV=w1200"}]},{"name":"Grammar","aspect":"1:1","cards":[{"t":"https://lh3.googleusercontent.com/d/17_j0XY0Vo9h-UYUTNz-IjrPP1S43lp1j=w400","f":"https://lh3.googleusercontent.com/d/17_j0XY0Vo9h-UYUTNz-IjrPP1S43lp1j=w1200"},{"t":"https://lh3.googleusercontent.com/d/1OIAYLJBhcevK_XewVhuXpCZREGCC__HB=w400","f":"https://lh3.googleusercontent.com/d/1OIAYLJBhcevK_XewVhuXpCZREGCC__HB=w1200"},{"t":"https://lh3.googleusercontent.com/d/1NVPVEeogUrtsy5sLiyKBTxmZjSeKpC_U=w400","f":"https://lh3.googleusercontent.com/d/1NVPVEeogUrtsy5sLiyKBTxmZjSeKpC_U=w1200"},{"t":"https://lh3.googleusercontent.com/d/1aDuxOmYWuroJJvsFao-9yjZrFEuAag5M=w400","f":"https://lh3.googleusercontent.com/d/1aDuxOmYWuroJJvsFao-9yjZrFEuAag5M=w1200"},{"t":"https://lh3.googleusercontent.com/d/1_e5AjAtXU-zBB24H3fsQahl1WRb29aHM=w400","f":"https://lh3.googleusercontent.com/d/1_e5AjAtXU-zBB24H3fsQahl1WRb29aHM=w1200"},{"t":"https://lh3.googleusercontent.com/d/1AXqfwP0SxKc7Xoq3FOv69OmDcDMalAlO=w400","f":"https://lh3.googleusercontent.com/d/1AXqfwP0SxKc7Xoq3FOv69OmDcDMalAlO=w1200"},{"t":"https://lh3.googleusercontent.com/d/1DRIFILQmA9N5FdUYv685GqJBTLm9Dk42=w400","f":"https://lh3.googleusercontent.com/d/1DRIFILQmA9N5FdUYv685GqJBTLm9Dk42=w1200"},{"t":"https://lh3.googleusercontent.com/d/1Q2T0wglBbpJ2MD2bOud3rVK5juoLHSUH=w400","f":"https://lh3.googleusercontent.com/d/1Q2T0wglBbpJ2MD2bOud3rVK5juoLHSUH=w1200"},{"t":"https://lh3.googleusercontent.com/d/170v9dBpuC45YJ7jXGCyTPbQgpqDCWqkY=w400","f":"https://lh3.googleusercontent.com/d/170v9dBpuC45YJ7jXGCyTPbQgpqDCWqkY=w1200"},{"t":"https://lh3.googleusercontent.com/d/1CgMdVD2oqpVBZoyeO3yOLc7HtQ5A1Kv0=w400","f":"https://lh3.googleusercontent.com/d/1CgMdVD2oqpVBZoyeO3yOLc7HtQ5A1Kv0=w1200"},{"t":"https://lh3.googleusercontent.com/d/15e_BE46LPJf9fC6Hqb6cfMWZPCH56qrh=w400","f":"https://lh3.googleusercontent.com/d/15e_BE46LPJf9fC6Hqb6cfMWZPCH56qrh=w1200"},{"t":"https://lh3.googleusercontent.com/d/1NLJXFabQN16-2eWzi1xssZKQjLL2Yh-0=w400","f":"https://lh3.googleusercontent.com/d/1NLJXFabQN16-2eWzi1xssZKQjLL2Yh-0=w1200"},{"t":"https://lh3.googleusercontent.com/d/1WbEQ5JTfy295G9_swWvFY_F4l3ESPWeU=w400","f":"https://lh3.googleusercontent.com/d/1WbEQ5JTfy295G9_swWvFY_F4l3ESPWeU=w1200"},{"t":"https://lh3.googleusercontent.com/d/1_r0oy6lN9DuMItxlig_3fch1YbiZEDNA=w400","f":"https://lh3.googleusercontent.com/d/1_r0oy6lN9DuMItxlig_3fch1YbiZEDNA=w1200"},{"t":"https://lh3.googleusercontent.com/d/1LLGhT03rrVykHhjKG8dypx1rQoAPMkM7=w400","f":"https://lh3.googleusercontent.com/d/1LLGhT03rrVykHhjKG8dypx1rQoAPMkM7=w1200"},{"t":"https://lh3.googleusercontent.com/d/1OsGi0emJZJvFW8guePvkIoKAh4i94yek=w400","f":"https://lh3.googleusercontent.com/d/1OsGi0emJZJvFW8guePvkIoKAh4i94yek=w1200"}]},{"name":"Prepositions","aspect":"4:5","cards":[{"t":"https://lh3.googleusercontent.com/d/1qwlkeit4rk8ARhVqsW6NhHfZyGmbT1ma=w400","f":"https://lh3.googleusercontent.com/d/1qwlkeit4rk8ARhVqsW6NhHfZyGmbT1ma=w1200"},{"t":"https://lh3.googleusercontent.com/d/1JXZ7gRmANcqS0Jf8cQlfcPLtiPBLKarJ=w400","f":"https://lh3.googleusercontent.com/d/1JXZ7gRmANcqS0Jf8cQlfcPLtiPBLKarJ=w1200"},{"t":"https://lh3.googleusercontent.com/d/1MflE_2C2qWVBm_y0RRrpaxvVIl5Hf8bh=w400","f":"https://lh3.googleusercontent.com/d/1MflE_2C2qWVBm_y0RRrpaxvVIl5Hf8bh=w1200"},{"t":"https://lh3.googleusercontent.com/d/1BmQq1a70KiIPsa4uknFDtDEsot3Cf2UU=w400","f":"https://lh3.googleusercontent.com/d/1BmQq1a70KiIPsa4uknFDtDEsot3Cf2UU=w1200"},{"t":"https://lh3.googleusercontent.com/d/1CWVI1iCAIhEbiUb-MYFUvNb7oe83o8MZ=w400","f":"https://lh3.googleusercontent.com/d/1CWVI1iCAIhEbiUb-MYFUvNb7oe83o8MZ=w1200"},{"t":"https://lh3.googleusercontent.com/d/1bwNS_0JYhs2dVVzFB0-1FYhMSCgGYBgn=w400","f":"https://lh3.googleusercontent.com/d/1bwNS_0JYhs2dVVzFB0-1FYhMSCgGYBgn=w1200"},{"t":"https://lh3.googleusercontent.com/d/1SuSijjl7lPO4leaaIJxIzJnziIT1VWwQ=w400","f":"https://lh3.googleusercontent.com/d/1SuSijjl7lPO4leaaIJxIzJnziIT1VWwQ=w1200"},{"t":"https://lh3.googleusercontent.com/d/1e-88_-bUNVouZWAPqAAngJGM7SPpPNOL=w400","f":"https://lh3.googleusercontent.com/d/1e-88_-bUNVouZWAPqAAngJGM7SPpPNOL=w1200"},{"t":"https://lh3.googleusercontent.com/d/1an6HpDVPPmt0IJMhbdFJuLOC0oTM6W9d=w400","f":"https://lh3.googleusercontent.com/d/1an6HpDVPPmt0IJMhbdFJuLOC0oTM6W9d=w1200"},{"t":"https://lh3.googleusercontent.com/d/17bcCPQe0azmnuT1j-THmqXk-Ym_cd1xg=w400","f":"https://lh3.googleusercontent.com/d/17bcCPQe0azmnuT1j-THmqXk-Ym_cd1xg=w1200"},{"t":"https://lh3.googleusercontent.com/d/1BIoLKRRggcd_YVa0-RVlvxN7TsERl1ba=w400","f":"https://lh3.googleusercontent.com/d/1BIoLKRRggcd_YVa0-RVlvxN7TsERl1ba=w1200"}]}]};window.__FEED__={"items":[]};
+var S={name:"",grade:null,unit:null,quiz:null,idx:0,answers:[]};
+var app=document.getElementById("app");
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstElementChild;}
+function h(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function back(txt,fn){var b=el('<button class="btn" style="background:#e8e2ef;color:#3d1a5b">'+h(txt)+'</button>');b.addEventListener("click",fn);return b;}
+function goPick(){if(S.name){screenPick();}else{screenName();}}
+
+/* ---------- English Tips: social feed ---------- */
+window.__FEEDOPEN=function(){
+  var feed=(window.__FEED__&&window.__FEED__.items)||[];
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>English Tips</h1><p class="muted" style="margin:-8px 0 14px">Tips, cards and short lessons from Mr. Ragab.</p><div id="feed"></div><h2>Video series</h2><div class="elgrid" id="els"></div><button class="btn" id="elbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
+  var host=document.getElementById("feed");
+  if(feed.length){
+    feed.forEach(function(p){
+      var card=el('<div class="post"><img loading="lazy" src="'+p.img+'" alt=""><div class="pbody"><div class="ptitle">'+h(p.title||"")+'</div>'+(p.text?'<div class="ptext2">'+h(p.text)+'</div>':'')+'<div class="pdate">'+h(p.date||"")+'</div></div></div>');
+      if(p.link){card.style.cursor="pointer";card.addEventListener("click",function(){window.open(p.link,"_blank");});}
+      else{card.addEventListener("click",function(){window.__CARDVIEWIMG(p.img,p.title||"");});}
+      host.appendChild(card);
+    });
+  }else{
+    host.appendChild(el('<p class="muted">New tips will appear here.</p>'));
+  }
+  var d=(window.__EL__&&window.__EL__.series)||[];
+  var els=document.getElementById("els");
+  d.forEach(function(s,i){var b=el('<div class="elbtn s'+i+'">'+h(s.name)+'<small>'+s.items.length+(s.items.length===1?' video':' videos')+'</small></div>');b.addEventListener("click",function(){window.__ELSER(i);});els.appendChild(b);});
+  var cs=(window.__CARDS__&&window.__CARDS__.sets)||[];
+  if(cs.length){var tc=0;cs.forEach(function(x){tc+=x.cards.length;});var cbt=el('<div class="elbtn s3">Cards<small>'+tc+(tc===1?' card':' cards')+' in '+cs.length+' sets</small></div>');cbt.addEventListener("click",function(){window.__CARDOPEN();});els.appendChild(cbt);}
+  document.getElementById("elbk").addEventListener("click",goPick);
+};
+window.__CARDVIEWIMG=function(src,title){
+  var ov=el('<div class="cview"><button class="cclose" aria-label="Close">x</button><img alt=""><div class="clbl">'+h(title||"")+'</div></div>');
+  document.body.appendChild(ov);ov.querySelector("img").src=src;
+  function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);}
+  ov.querySelector(".cclose").addEventListener("click",close);
+  ov.addEventListener("click",function(e){if(e.target===ov)close();});
+};
+window.__ELOPEN=window.__FEEDOPEN;window.__OPEN_EL__=window.__FEEDOPEN;
+window.__ELSER=function(i){var d=(window.__EL__&&window.__EL__.series)||[];var s=d[i];if(!s)return;app.innerHTML="";app.appendChild(el('<div><h1>'+h(s.name)+'</h1><div class="vlist" id="elv2"></div><button class="btn" id="elbk3" style="background:#e8e2ef;color:#3d1a5b">Back to English Tips</button></div>'));var v=document.getElementById("elv2");s.items.forEach(function(x){var t=el('<div class="vitem s'+i+'">'+h(x.t)+'</div>');t.addEventListener("click",function(){window.__ELPLAY(x);});v.appendChild(t);});document.getElementById("elbk3").addEventListener("click",function(){window.__FEEDOPEN();});};
+window.__ELPLAY=function(x){app.innerHTML="";app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://www.youtube.com/embed/'+x.id+'?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://www.youtube.com/watch?v='+x.id+'" target="_blank" rel="noopener">Open on YouTube</a><button class="btn" id="elbk2" style="background:#e8e2ef;color:#3d1a5b">Back to English Tips</button></div>'));document.getElementById("elbk2").addEventListener("click",function(){window.__FEEDOPEN();});};
+
+/* ---------- Ministry models (Grade 9) ---------- */
+window.__MMOPEN=function(){app.innerHTML="";app.appendChild(el('<div><h1>Ministry models</h1><p class="muted" style="margin:-6px 0 16px">Grade 9 - first term 2026/2027. 15 model papers, 315 questions. Questions only.</p><div class="elgrid" id="mml"></div><button class="btn" id="mmbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));var host=document.getElementById("mml");[{n:"Guidance Models Workbook",d:"15 papers, 315 questions",u:"https://mrmohamedragab.bsite.net/g9-ministry-models-workbook.pdf"}].forEach(function(x){var a=el('<a class="elbtn s0" target="_blank" rel="noopener" href="'+x.u+'" style="display:block;text-decoration:none">'+h(x.n)+'<small>'+h(x.d)+'</small></a>');host.appendChild(a);});document.getElementById("mmbk").addEventListener("click",goPick);};
+
+/* ---------- Cards gallery ---------- */
+window.__CARDOPEN=function(){var sets=(window.__CARDS__&&window.__CARDS__.sets)||[];app.innerHTML="";app.appendChild(el('<div><h1>Cards</h1><p class="muted" style="margin:-6px 0 16px">Swipe a row to see more cards. Tap a card to open it large.</p><div id="csets"></div><button class="btn" id="cbk" style="background:#e8e2ef;color:#3d1a5b">Back to English Tips</button></div>'));var host=document.getElementById("csets");sets.forEach(function(s,si){var sec=el('<div class="cset"><h2>'+h(s.name)+'<span>'+s.cards.length+' cards</span></h2><div class="cstrip '+(s.aspect==="4:5"?"a45":"a11")+'"></div></div>');var strip=sec.querySelector(".cstrip");s.cards.forEach(function(u,ci){var t=el('<div class="cthumb"><img loading="lazy" src="'+u.t+'" alt=""></div>');t.addEventListener("click",function(){window.__CARDVIEW(si,ci);});strip.appendChild(t);});host.appendChild(sec);});document.getElementById("cbk").addEventListener("click",function(){window.__FEEDOPEN();});};
+window.__CARDVIEW=function(si,ci){var sets=(window.__CARDS__&&window.__CARDS__.sets)||[];var s=sets[si];if(!s||!s.cards||!s.cards.length)return;var i=Math.max(0,Math.min(ci,s.cards.length-1));var ov=el('<div class="cview"><button class="cclose" aria-label="Close">x</button><img alt=""><div class="clbl"></div><div class="cbar"><button class="cprev">Previous</button><button class="cnext">Next</button></div></div>');document.body.appendChild(ov);var img=ov.querySelector("img"),lbl=ov.querySelector(".clbl");function show(){img.src=s.cards[i].f;lbl.textContent=s.name+" - "+(i+1)+" of "+s.cards.length;}function go(d){i=(i+d+s.cards.length)%s.cards.length;show();}show();ov.querySelector(".cnext").addEventListener("click",function(){go(1);});ov.querySelector(".cprev").addEventListener("click",function(){go(-1);});function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);}ov.querySelector(".cclose").addEventListener("click",function(){close();});ov.addEventListener("click",function(e){if(e.target===ov)close();});var x0=null;ov.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});ov.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(dx<0?1:-1);}x0=null;},{passive:true});document.addEventListener("keydown",function kd(e){if(!ov.parentNode){document.removeEventListener("keydown",kd);return;}if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);if(e.key==="Escape")close();});};
+
+/* ---------- name + grade ---------- */
+function screenName(){app.innerHTML="";app.appendChild(el('<div><h1>What is your name?</h1><div class="card"><input id="nm" type="text" placeholder="Type your full name" autocomplete="off"><button class="btn" id="go" disabled>Next</button></div></div>'));
+var i=document.getElementById("nm"),b=document.getElementById("go");
+i.addEventListener("input",function(){b.disabled=i.value.trim().length<2;});
+i.focus();b.addEventListener("click",function(){S.name=i.value.trim();screenPick();});}
+function grades(){var seen={},out=[];window.__UNITS__.forEach(function(u){if(!seen[u.grade]){seen[u.grade]=1;out.push(u.grade);}});out.sort(function(a,b){return Number(a)-Number(b);});return out;}
+
+function screenPick(){app.innerHTML="";app.appendChild(el('<div><h1>Choose your grade</h1><div class="grid" id="gr"></div><div id="un" style="margin-top:22px"></div><button class="btn" id="st" disabled style="display:none">Start test</button></div>'));
+var gr=document.getElementById("gr");grades().forEach(function(g){var t=el('<div class="tile" data-g="'+g+'">Grade '+g+'</div>');gr.appendChild(t);});
+var et=el('<div class="tile tips" id="elhome">English Tips</div>');et.addEventListener("click",function(){window.__FEEDOPEN();});gr.appendChild(et);
+var units=window.__UNITS__;
+function pickGrade(g){S.grade=g;S.unit=null;document.getElementById("st").disabled=true;[].forEach.call(gr.children,function(c){c.classList.toggle("on",c.getAttribute("data-g")==String(g));});showChoices();}
+[].forEach.call(gr.children,function(c){if(c.getAttribute("data-g")){c.addEventListener("click",function(){pickGrade(c.getAttribute("data-g"));});}});
+}
+
+/* ---------- the six sections ---------- */
+var SECS=[
+  {k:"videos",n:"Videos",d:"Units and stories"},
+  {k:"quizzes",n:"Quizzes",d:"One unit, 25 questions"},
+  {k:"exam",n:"Exam Papers",d:"Full papers, questions only"},
+  {k:"homework",n:"Homework",d:"Solve it here or on paper"},
+  {k:"class",n:"Class",d:"The unit sheet"},
+  {k:"assessment",n:"Assessments",d:"A paper for each unit"}
+];
+function showChoices(){
+  var un=document.getElementById("un");un.innerHTML="";
+  var st=document.getElementById("st");st.style.display="none";st.disabled=true;
+  un.appendChild(el('<h2>What would you like to do?</h2>'));
+  var g=el('<div class="grid"></div>');
+  SECS.forEach(function(s){
+    var t=el('<div class="tile">'+h(s.n)+'<small>'+h(s.d)+'</small></div>');
+    t.addEventListener("click",function(){openSection(s.k);});
+    g.appendChild(t);
+  });
+  if(String(S.grade)=="9"){var mmb=el('<div class="tile tips">Ministry models<small>15 model papers, questions only</small></div>');mmb.addEventListener("click",function(){window.__MMOPEN();});g.appendChild(mmb);}
+  un.appendChild(g);
+}
+function openSection(k){
+  if(k==="videos"){screenVideosMenu();return;}
+  if(k==="quizzes"){screenQuizUnits();return;}
+  if(k==="homework"){screenHomework();return;}
+  if(k==="exam"){screenFiles("exam","Exam Papers","Full papers with the marks as on paper. Questions only.");return;}
+  if(k==="class"){screenFiles("class","Class","The unit sheet used in class.");return;}
+  if(k==="assessment"){screenFiles("assessment","Assessments","One assessment paper for each unit. Questions only.");return;}
+}
+
+/* ---------- file sections (Drive PDFs) ---------- */
+function screenFiles(kind,title,sub){
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>'+h(title)+'</h1><p class="muted" style="margin:-8px 0 14px">'+h(sub)+'</p><div id="fl"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div><div id="tch"></div></div>'));
+  var bk=back("Back",screenPick);app.firstElementChild.appendChild(bk);
+  if(kind==="assessment"){
+    var tb=el('<button class="btn" style="background:transparent;border:1.5px solid #d3af37;color:#3d1a5b;margin-top:14px">Answers (teacher)</button>');
+    tb.addEventListener("click",function(){teacherAnswers();});
+    document.getElementById("tch").appendChild(tb);
+  }
+  google.script.run.withSuccessHandler(function(r){
+    var host=document.getElementById("fl");host.innerHTML="";
+    var items=(r&&r[kind])||[];
+    if(!items.length){host.appendChild(el('<p class="muted">Nothing here yet. It will appear as soon as it is on Drive.</p>'));return;}
+    var g=el('<div class="vlist"></div>');
+    items.forEach(function(x){
+      var t=el('<div class="vitem">'+h(x.t)+'</div>');
+      t.addEventListener("click",function(){openFile(x,title);});
+      g.appendChild(t);
+    });
+    host.appendChild(g);
+  }).withFailureHandler(function(){
+    document.getElementById("fl").innerHTML='<p class="muted">Could not load the list. Please try again.</p>';
+  }).getGradeFiles(S.grade);
+}
+function openFile(x,fromTitle){
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://drive.google.com/file/d/'+x.d+'/preview" allowfullscreen></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://drive.google.com/file/d/'+x.d+'/view" target="_blank" rel="noopener">Open in Drive</a><button class="btn" id="fbk2" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
+  document.getElementById("fbk2").addEventListener("click",function(){openSection(fromTitle==="Exam Papers"?"exam":(fromTitle==="Class"?"class":"assessment"));});
+}
+function teacherAnswers(){
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>Answers</h1><p class="muted" style="margin:-8px 0 14px">Teacher only. Type the password to see the answer files.</p><div class="card"><input id="tpw" type="password" placeholder="Teacher password" autocomplete="current-password"><button class="btn" id="tgo">Open answers</button><p id="terr" class="muted" style="color:#a3231f;font-weight:700;min-height:18px;margin:10px 0 0"></p></div><div id="ak"></div><button class="btn" id="akb" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
+  document.getElementById("akb").addEventListener("click",function(){openSection("assessment");});
+  document.getElementById("tgo").addEventListener("click",function(){askAnswers(document.getElementById("tpw").value);});
+  document.getElementById("tpw").addEventListener("keydown",function(e){if(e.key==="Enter"){askAnswers(this.value);}});
+}
+function askAnswers(p){
+  if(!p)return;
+  document.getElementById("terr").textContent="";
+  google.script.run.withSuccessHandler(function(r){
+    var host=document.getElementById("ak");
+    if(!r||!r.ok){var e2=document.getElementById("terr");if(e2)e2.textContent="Wrong password. Try again.";host.innerHTML="";return;}
+    var items=r.items||[];
+    if(!items.length){host.innerHTML='<p class="muted">No answer files for this grade yet.</p>';return;}
+    var g=el('<div class="vlist"></div>');
+    items.forEach(function(x){
+      var t=el('<div class="vitem">'+h(x.t)+'</div>');
+      t.addEventListener("click",function(){openFile(x,"Assessments");});
+      g.appendChild(t);
+    });
+    host.innerHTML="";host.appendChild(g);
+  }).withFailureHandler(function(){document.getElementById("ak").innerHTML='<p class="muted">Could not check the password. Try again.</p>';}).teacherAnswers(S.grade,p);
+}
+
+/* ---------- quizzes ---------- */
+function screenQuizUnits(){
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>Quizzes</h1><p class="muted" style="margin:-8px 0 14px">Pick the unit. 25 questions, one mark each.</p><div id="un2"></div></div>'));
+  app.firstElementChild.appendChild(back("Back",screenPick));
+  var un=document.getElementById("un2");
+  var list=(window.__UNITS__||[]).filter(function(u){return String(u.grade)==String(S.grade);});
+  if(!list.length){un.appendChild(el('<p class="muted">No quiz for this grade yet.</p>'));return;}
+  var g=el('<div class="grid"></div>');
+  list.forEach(function(u){
+    var t=el('<div class="tile" data-u="'+u.unit+'">Unit '+u.unit+'<small>'+h(u.title)+'</small></div>');
+    t.addEventListener("click",function(){S.unit=u.unit;S.hw=0;startQuiz();});
+    g.appendChild(t);
+  });
+  un.appendChild(g);
+}
+
+/* ---------- homework ---------- */
+function screenHomework(){
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>Homework</h1><p class="muted" style="margin:-8px 0 14px">Answer in the app, then do the written part in your notebook.</p><div id="hwbox"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div></div>'));
+  app.firstElementChild.appendChild(back("Back",screenPick));
+  google.script.run.withSuccessHandler(function(r){
+    var host=document.getElementById("hwbox");host.innerHTML="";
+    var hw=(window.__HW__||[]).filter(function(u){return String(u.grade)==String(S.grade);});
+    var papers=(r&&r.homework)||[];
+    if(hw.length){
+      host.appendChild(el('<h2>Solve in the app</h2>'));
+      var g=el('<div class="grid"></div>');
+      hw.forEach(function(u){
+        var t=el('<div class="tile">Unit '+u.unit+'<small>'+h(u.title)+' - '+u.count+' questions</small></div>');
+        t.addEventListener("click",function(){startHW(u.unit);});
+        g.appendChild(t);
+      });
+      host.appendChild(g);
+    }
+    if(papers.length){
+      host.appendChild(el('<h2>Homework on paper</h2>'));
+      var vl=el('<div class="vlist"></div>');
+      papers.forEach(function(x){
+        var t=el('<div class="vitem">'+h(x.t)+'</div>');
+        t.addEventListener("click",function(){openFile(x,"Homework");});
+        vl.appendChild(t);
+      });
+      host.appendChild(vl);
+    }
+    if(!hw.length&&!papers.length){host.appendChild(el('<p class="muted">Homework for this grade is not ready yet.</p>'));}
+  }).withFailureHandler(function(){
+    document.getElementById("hwbox").innerHTML='<p class="muted">Could not load the homework. Please try again.</p>';
+  }).getGradeFiles(S.grade);
+}
+function startHW(unit){S.unit=unit;app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
+google.script.run.withSuccessHandler(function(q){S.quiz=q;S.idx=0;S.answers=[];S.hw=1;if(!q.questions.length){alert("This homework is not ready yet.");return;}screenQ();}).withFailureHandler(function(e){alert("Could not load the homework. Please try again.");}).getQuiz(S.grade,unit,"hw");}
+
+/* ---------- videos ---------- */
+function screenVideosMenu(){
+  var v=(window.__VIDEOS__&&window.__VIDEOS__[String(S.grade)])||{units:[],story:[]};
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>Grade '+S.grade+' videos</h1><div class="grid" style="grid-template-columns:1fr" id="vm"></div></div>'));
+  app.firstElementChild.appendChild(back("Back",screenPick));
+  var g=document.getElementById("vm");
+  var ub=el('<div class="tile">Units<small>'+(v.units||[]).length+' unit videos'+(v.jre&&v.jre.length?', plus JRE':'')+'</small></div>');
+  ub.addEventListener("click",function(){screenVideoList("units");});
+  g.appendChild(ub);
+  var stc=(v.story||[]).reduce(function(s,x){return s+x.items.length;},0);
+  if(stc){var sb=el('<div class="tile">Stories<small>'+stc+' story chapters</small></div>');sb.addEventListener("click",function(){screenVideoList("story");});g.appendChild(sb);}
+}
+function screenVideoList(which){
+  var v=(window.__VIDEOS__&&window.__VIDEOS__[String(S.grade)])||{units:[],story:[]};
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>'+(which==="units"?"Unit videos":"Story chapters")+'</h1><div id="vlist"></div></div>'));
+  app.firstElementChild.appendChild(back("Back to videos",screenVideosMenu));
+  var list=document.getElementById("vlist");
+  function grp(title,arr){
+    if(!arr||!arr.length)return;
+    if(title)list.appendChild(el('<h2>'+h(title)+'</h2>'));
+    var g=el('<div class="vlist"></div>');
+    arr.forEach(function(x){g.appendChild(vlink(x));});
+    list.appendChild(g);
+  }
+  if(which==="units"){
+    if(v.jre&&v.jre.length){list.appendChild(el('<h2>Baccalaureate JRE</h2>'));var jg=el('<div class="vlist"></div>');v.jre.forEach(function(x){jg.appendChild(dlink(x));});list.appendChild(jg);}
+    grp("",v.units);
+  }else{
+    (v.story||[]).forEach(function(g){list.appendChild(el('<h3 class="book">'+h(g.name)+'</h3>'));var gg=el('<div class="vlist"></div>');g.items.forEach(function(x){gg.appendChild(vlink(x));});list.appendChild(gg);});
+  }
+}
+function vlink(x){var t=el('<div class="vitem">'+h(x.t)+'</div>');t.addEventListener("click",function(){playVideo(x);});return t;}
+function dlink(x){var t=el('<div class="vitem">'+h(x.t)+'</div>');t.addEventListener("click",function(){playDrive(x);});return t;}
+function playDrive(x){app.innerHTML="";app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://drive.google.com/file/d/'+x.d+'/preview" allow="autoplay" allowfullscreen></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://drive.google.com/file/d/'+x.d+'/view" target="_blank" rel="noopener">Open in Drive</a><button class="btn" id="vbk3" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));document.getElementById("vbk3").addEventListener("click",function(){screenVideoList("units");});}
+function playVideo(x){app.innerHTML="";
+app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://www.youtube.com/embed/'+x.id+'?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://www.youtube.com/watch?v='+x.id+'" target="_blank" rel="noopener">Open on YouTube</a><button class="btn" id="vbk2" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
+document.getElementById("vbk2").addEventListener("click",function(){screenVideoList("units");});}
+
+/* ---------- quiz flow ---------- */
+function startQuiz(){app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
+google.script.run.withSuccessHandler(function(q){S.quiz=q;S.idx=0;S.answers=[];if(!q.questions.length){alert("This unit is not ready yet.");return;}screenQ();}).withFailureHandler(function(e){alert("Could not load the test. Please try again.");screenQuizUnits();}).getQuiz(S.grade,S.unit);}
+function screenQ(){var q=S.quiz.questions[S.idx];app.innerHTML="";
+var total=S.quiz.questions.length;
+var passHtml="";if(q.p&&(S.idx===0||S.quiz.questions[S.idx-1].p!==q.p)){passHtml='<div class="card pass"><div class="muted" style="margin-bottom:8px">Read the passage, then answer.</div><div class="ptext">'+h(q.p)+'</div></div>';}
+app.appendChild(el('<div><div class="prog">Question '+(S.idx+1)+" of "+total+'</div><div class="bar"><i style="width:'+Math.round((S.idx)/total*100)+'%"></i></div>'+passHtml+'<div class="card"><div class="qtext">'+h(q.q)+'</div><div id="opts"></div></div><button class="btn" id="nx" disabled>'+(S.idx===total-1?"Finish":"Next")+'</button></div>'));
+var opts=document.getElementById("opts");var keys=["A","B","C","D"];
+q.o.forEach(function(txt,ii){var b=el('<button class="opt"><span class="k">'+keys[ii]+'</span><span>'+h(txt)+'</span></button>');b.addEventListener("click",function(){S.answers[S.idx]=keys[ii];[].forEach.call(opts.children,function(c){c.classList.remove("sel");});b.classList.add("sel");document.getElementById("nx").disabled=false;});opts.appendChild(b);});
+document.getElementById("nx").addEventListener("click",function(){if(S.idx<total-1){S.idx++;screenQ();}else{if(S.hw&&S.quiz.writing&&S.quiz.writing.length){screenWriting();}else{finish();}}});}
+function screenWriting(){var w=S.quiz.writing;app.innerHTML="";
+var lis=w.map(function(x){return '<li><div class="qline">'+x.n+". "+h(x.q)+'</div></li>';}).join("");
+var mk=w.length+(w.length===1?" item":" items")+" · "+w.reduce(function(s,x){return s+(Number(x.m)||1);},0)+" marks on paper";
+app.appendChild(el('<div><div class="prog">On paper</div><div class="card"><div class="qtext">Answer these in your notebook and bring them to class.</div><div class="muted" style="margin-top:10px">'+mk+". Marked by your teacher, not by the app."+'</div><ul class="wrong">'+lis+'</ul></div><button class="btn" id="fin">See my score</button></div>'));
+document.getElementById("fin").addEventListener("click",function(){finish();});}
+function finish(){app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Sending your answers...</div></div></div>'));
+google.script.run.withSuccessHandler(function(r){if(r&&r.error){alert(r.error);screenName();return;}screenDone(r);}).withFailureHandler(function(e){alert("Could not send your answers. Please try again.");screenQ();}).submitResult(S.name,S.grade,S.unit,S.answers,S.hw?"hw":"quiz");}
+function bandText(s,t){var p=t?Math.round(s/t*100):0;if(t===25){for(var i=0;i<BANDS.length;i++){if(s>=BANDS[i][0]&&s<=BANDS[i][1])return BANDS[i][2];}}if(p>=96)return BANDS[0][2];if(p>=84)return BANDS[1][2];if(p>=64)return BANDS[2][2];if(p>=44)return BANDS[3][2];return BANDS[4][2];}
+function screenDone(r){app.innerHTML="";var pct=r.total?Math.round(r.score/r.total*100):0;
+var wrongHtml="";if(r.corr&&r.corr.length){wrongHtml='<h2>Questions to review</h2><ul class="wrong">'+r.corr.map(function(c){return "<li><div class='qline'>"+c.n+". "+h(c.q)+"</div><div class='yours'>Your answer: "+h(c.yours)+"</div><div class='right'>Correct answer: "+h(c.right)+"</div></li>";}).join("")+"</ul>";}else{wrongHtml='<p class="muted" style="margin-top:14px">All answers correct. Well done!</p>';}
+var contactHtml='<div class="contact"><h2>Questions about your result?</h2><p>Send a message to Mr. Mohammed Ragab on WhatsApp.</p><a class="wa" href="'+WA_LINK+'" target="_blank" rel="noopener">Chat on WhatsApp</a><div class="qrbox"><img src="data:image/png;base64,'+QR_B64+'" alt="WhatsApp QR code" width="396" height="396"><div class="qrlab">Scan to chat with Mr. Ragab</div></div></div>';
+app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">'+h(r.name)+'</div><div class="score">'+r.score+'<span> / '+r.total+'</span></div><div class="muted">'+pct+'% correct</div>'+((r.attempt&&r.attempt>1)?'<div class="attempt">Attempt '+r.attempt+'</div>':'')+'</div><div class="comment">'+bandText(r.score,r.total)+'</div>'+contactHtml+wrongHtml+'<button class="btn" id="again">Take another test</button></div>'));
+document.getElementById("again").addEventListener("click",function(){S.idx=0;S.answers=[];S.quiz=null;screenPick();});}
+
+/* ---------- boot ---------- */
+window.__UNITS__=[];
+google.script.run.withSuccessHandler(function(f){if(f&&f.items)window.__FEED__=f;}).withFailureHandler(function(){}).getFeed();
+google.script.run.withSuccessHandler(function(u){window.__UNITS__=u||[];google.script.run.withSuccessHandler(function(hw){window.__HW__=hw||[];screenName();}).withFailureHandler(function(){window.__HW__=[];screenName();}).getHomeworkUnits();}).withFailureHandler(function(){screenName();}).getUnits();
+</script></body></html>
