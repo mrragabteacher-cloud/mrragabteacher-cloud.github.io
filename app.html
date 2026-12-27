@@ -226,7 +226,14 @@ i.addEventListener("input",function(){b.disabled=!okName(i.value);});
 i.focus();b.addEventListener("click",function(){if(!okName(i.value)){alert("Please type your first name and your last name.");return;}S.name=i.value.trim();screenPick();});}
 function grades(){var seen={},out=[];window.__UNITS__.forEach(function(u){if(!seen[u.grade]){seen[u.grade]=1;out.push(u.grade);}});out.sort(function(a,b){return Number(a)-Number(b);});return out;}
 
-function screenPick(){modeQuiz(false);app.innerHTML="";app.appendChild(el('<div><h1>Choose your grade</h1><div class="grid" id="gr"></div><div id="un" style="margin-top:22px"></div><button class="btn" id="st" disabled style="display:none">Start test</button></div>'));
+function screenPick(){modeQuiz(false);
+if(!(window.__UNITS__||[]).length){
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>Choose your grade</h1><div class="card" style="text-align:center" id="grload"><div class="muted">Loading your grades...</div><button class="btn" id="rty" style="margin-top:14px">Try again</button></div></div>'));
+  document.getElementById("rty").addEventListener("click",function(){UNIT_TRIES=0;loadUnits(function(ok){if(ok)screenPick();});});
+  return;
+}
+app.innerHTML="";app.appendChild(el('<div><h1>Choose your grade</h1><div class="grid" id="gr"></div><div id="un" style="margin-top:22px"></div><button class="btn" id="st" disabled style="display:none">Start test</button></div>'));
 var gr=document.getElementById("gr");grades().forEach(function(g){var t=el('<div class="tile" data-g="'+g+'">Grade '+g+'</div>');gr.appendChild(t);});
 var et=el('<div class="tile tips" id="elhome">English Tips</div>');et.addEventListener("click",function(){window.__FEEDOPEN();});gr.appendChild(et);
 var units=window.__UNITS__;
@@ -459,7 +466,27 @@ document.getElementById("retry").addEventListener("click",function(){var u=S.uni
 document.getElementById("again").addEventListener("click",function(){S.idx=0;S.answers=[];S.quiz=null;screenPick();});}
 
 /* ---------- boot ---------- */
-window.__UNITS__=[];
+window.__UNITS__=[{"grade":"7","unit":"1","title":"Life in a Digital World","count":25},{"grade":"7","unit":"2","title":"Learning to Learn","count":25},{"grade":"7","unit":"3","title":"Role Models","count":25},{"grade":"7","unit":"4","title":"Smart Choices","count":25},{"grade":"7","unit":"5","title":"Future Dreams","count":25},{"grade":"7","unit":"6","title":"Global Citizens","count":25},{"grade":"8","unit":"1","title":"Gen Alpha","count":25},{"grade":"8","unit":"2","title":"My Digital Footprint","count":25},{"grade":"8","unit":"3","title":"Facing Challenges","count":25},{"grade":"8","unit":"4","title":"Art and Expression","count":25},{"grade":"8","unit":"5","title":"Around the World","count":25},{"grade":"8","unit":"6","title":"Young Innovators","count":25},{"grade":"9","unit":"1","title":"Personal Identity","count":25},{"grade":"9","unit":"2","title":"Communication with Family and Friends","count":25},{"grade":"9","unit":"3","title":"Artificial Intelligence","count":25},{"grade":"9","unit":"4","title":"Screen Time","count":25},{"grade":"9","unit":"5","title":"Design Thinking","count":25},{"grade":"9","unit":"6","title":"Stories","count":25},{"grade":"10","unit":"1","title":"Egypt's Heritage","count":25},{"grade":"10","unit":"2","title":"Hands Help, Hearts Care","count":25},{"grade":"10","unit":"3","title":"Truth Vs. Lies","count":25},{"grade":"10","unit":"4","title":"Save and Shine","count":25},{"grade":"10","unit":"5","title":"Using Technology at School","count":25},{"grade":"10","unit":"6","title":"Job Hunting","count":25},{"grade":"11","unit":"1","title":"Living Well in a Complex World","count":25},{"grade":"11","unit":"2","title":"Leisure Time","count":25},{"grade":"11","unit":"3","title":"Echoes of the Past","count":25},{"grade":"11","unit":"4","title":"The Power of Choice","count":25},{"grade":"11","unit":"5","title":"The Greenhouse Effect","count":25},{"grade":"12","unit":"1","title":"Inside the World of Care","count":25},{"grade":"12","unit":"2","title":"The Power of Machines","count":25},{"grade":"12","unit":"3","title":"Protect Nature Protect Future","count":25},{"grade":"12","unit":"4","title":"Marine Life","count":25},{"grade":"12","unit":"5","title":"From Muscles to Mindset","count":25},{"grade":"12","unit":"6","title":"Let us Hang Out","count":25}];
+window.__HW__=[{"grade":"7","unit":"1","title":"Life in a Digital World","count":50},{"grade":"7","unit":"2","title":"Learning to Learn","count":48},{"grade":"7","unit":"3","title":"Role Models","count":48},{"grade":"7","unit":"4","title":"Smart Choices","count":50},{"grade":"7","unit":"5","title":"Future Dreams","count":50},{"grade":"7","unit":"6","title":"Global Citizens","count":50},{"grade":"8","unit":"1","title":"Gen Alpha","count":50},{"grade":"8","unit":"2","title":"My Digital Footprint","count":50},{"grade":"8","unit":"3","title":"Facing Challenges","count":50},{"grade":"8","unit":"4","title":"Art and Expression","count":50},{"grade":"8","unit":"5","title":"Around the World","count":50},{"grade":"8","unit":"6","title":"Young Innovators","count":50},{"grade":"9","unit":"1","title":"Personal Identity","count":42},{"grade":"10","unit":"1","title":"Egypt's Heritage","count":41},{"grade":"11","unit":"1","title":"Living Well in a Complex World","count":50}];
+try{var cu=localStorage.getItem('mr_units'),ch=localStorage.getItem('mr_hw');
+if(cu){var ua=JSON.parse(cu);if(ua&&ua.length)window.__UNITS__=ua;}
+if(ch){var ha=JSON.parse(ch);if(ha&&ha.length)window.__HW__=ha;}}catch(e){}
+var UNIT_TRIES=0;
+function loadUnits(then){
+  UNIT_TRIES++;
+  function again(){if(UNIT_TRIES<4){setTimeout(function(){loadUnits(then);},1200*UNIT_TRIES);}else if(then){then(false);}}
+  google.script.run.withSuccessHandler(function(u){
+    if(u&&u.length){
+      window.__UNITS__=u;
+      try{localStorage.setItem('mr_units',JSON.stringify(u));}catch(e){}
+      google.script.run.withSuccessHandler(function(hw){
+        if(hw&&hw.length){window.__HW__=hw;try{localStorage.setItem('mr_hw',JSON.stringify(hw));}catch(e){}}
+        if(then)then(true);
+      }).withFailureHandler(function(){if(then)then(true);}).getHomeworkUnits();
+    }else{again();}
+  }).withFailureHandler(again).getUnits();
+}
 google.script.run.withSuccessHandler(function(f){if(f&&f.items)window.__FEED__=f;}).withFailureHandler(function(){}).getFeed();
-google.script.run.withSuccessHandler(function(u){window.__UNITS__=u||[];google.script.run.withSuccessHandler(function(hw){window.__HW__=hw||[];screenName();}).withFailureHandler(function(){window.__HW__=[];screenName();}).getHomeworkUnits();}).withFailureHandler(function(){screenName();}).getUnits();
+screenName();
+loadUnits(function(ok){if(ok&&document.getElementById('grload'))screenPick();});
 </script></body></html>
