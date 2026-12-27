@@ -136,7 +136,21 @@ h2{font-size:21px}
 .elgrid{grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px}
 .cthumb{flex:0 0 22%;max-width:230px}
 .score{font-size:64px}
-}</style></head><body>
+}
+.quizmode .top{padding:8px 14px}
+.quizmode .top .logo{width:34px;height:34px;border-width:2px;margin:0;border-radius:9px}
+.quizmode .top .brand{font-size:15px}
+.quizmode .top .tag{display:none}
+.quizmode .wrap{padding-bottom:104px}
+.quizmode #nx{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;z-index:30;box-shadow:0 -6px 18px rgba(0,0,0,.18);padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.qnav{display:flex;gap:10px;margin:12px 0 4px}
+.qbtn{flex:1;padding:12px;border-radius:12px;border:2px solid #e3dcec;background:#fff;color:#3d1a5b;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+.qbtn:disabled{opacity:.45}
+.meta{display:flex;gap:16px;justify-content:space-around;text-align:center}
+.meta b{display:block;font-size:24px;color:var(--purple)}
+.meta span{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.flab{display:block;font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.why{font-size:13.5px;color:#3d1a5b;background:#f3eefb;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.45}</style></head><body>
 <div class="wm" aria-hidden="true"><img src="icon-192.png" alt=""></div><div class="top"><div class="hd"><img class="logo" src="icon-192.png" alt="MR"><div class="ht"><div class="brand">Mr. Mohammed Ragab</div><div class="tag">English Language Expert &amp; Consultant</div></div></div></div>
 <div class="wrap" id="app"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div><div class="foot"><div style="margin-bottom:6px;color:#fff;font-weight:800">Mr. Mohammed Ragab</div><a href="https://youtube.com/@mrragab.english" target="_blank">YouTube</a><a href="https://www.instagram.com/mrragabenglish" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597899080130" target="_blank">Facebook</a><a href="https://wa.me/201004269559" target="_blank">WhatsApp</a></div><script>
 var MRAPI='https://script.google.com/macros/s/AKfycbz-B1_12il7SCeDlcYstmNpxM6hMFASbXMpM36xu9dIK9avTeMjg9orTcFkacSHivPy0Q/exec';
@@ -161,9 +175,10 @@ function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstE
 function h(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function back(txt,fn){var b=el('<button class="btn" style="background:#e8e2ef;color:#3d1a5b">'+h(txt)+'</button>');b.addEventListener("click",fn);return b;}
 function goPick(){if(S.name){screenPick();}else{screenName();}}
+function modeQuiz(on){document.body.className=on?"quizmode":"";}
 
 /* ---------- English Tips: social feed ---------- */
-window.__FEEDOPEN=function(){
+window.__FEEDOPEN=function(){modeQuiz(false);
   var feed=(window.__FEED__&&window.__FEED__.items)||[];
   app.innerHTML="";
   app.appendChild(el('<div><h1>English Tips</h1><p class="muted" style="margin:-8px 0 14px">Tips, cards and short lessons from Mr. Ragab.</p><div id="feed"></div><h2>Video series</h2><div class="elgrid" id="els"></div><button class="btn" id="elbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
@@ -204,13 +219,14 @@ window.__CARDOPEN=function(){var sets=(window.__CARDS__&&window.__CARDS__.sets)|
 window.__CARDVIEW=function(si,ci){var sets=(window.__CARDS__&&window.__CARDS__.sets)||[];var s=sets[si];if(!s||!s.cards||!s.cards.length)return;var i=Math.max(0,Math.min(ci,s.cards.length-1));var ov=el('<div class="cview"><button class="cclose" aria-label="Close">x</button><img alt=""><div class="clbl"></div><div class="cbar"><button class="cprev">Previous</button><button class="cnext">Next</button></div></div>');document.body.appendChild(ov);var img=ov.querySelector("img"),lbl=ov.querySelector(".clbl");function show(){img.src=s.cards[i].f;lbl.textContent=s.name+" - "+(i+1)+" of "+s.cards.length;}function go(d){i=(i+d+s.cards.length)%s.cards.length;show();}show();ov.querySelector(".cnext").addEventListener("click",function(){go(1);});ov.querySelector(".cprev").addEventListener("click",function(){go(-1);});function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);}ov.querySelector(".cclose").addEventListener("click",function(){close();});ov.addEventListener("click",function(e){if(e.target===ov)close();});var x0=null;ov.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});ov.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(dx<0?1:-1);}x0=null;},{passive:true});document.addEventListener("keydown",function kd(e){if(!ov.parentNode){document.removeEventListener("keydown",kd);return;}if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);if(e.key==="Escape")close();});};
 
 /* ---------- name + grade ---------- */
-function screenName(){app.innerHTML="";app.appendChild(el('<div><h1>What is your name?</h1><div class="card"><input id="nm" type="text" placeholder="Type your full name" autocomplete="off"><button class="btn" id="go" disabled>Next</button></div></div>'));
+function screenName(){modeQuiz(false);app.innerHTML="";app.appendChild(el('<div><h1>What is your name?</h1><div class="card"><label class="flab" for="nm">Type your first name and last name</label><input id="nm" type="text" placeholder="First name and last name" autocomplete="off"><button class="btn" id="go" disabled>Next</button></div><p class="muted" style="text-align:center;margin:14px 0 0;font-size:13px">Your name and your score are sent to Mr. Mohammed Ragab.</p></div>'));
 var i=document.getElementById("nm"),b=document.getElementById("go");
-i.addEventListener("input",function(){b.disabled=i.value.trim().length<2;});
-i.focus();b.addEventListener("click",function(){S.name=i.value.trim();screenPick();});}
+function okName(v){return v.trim().split(/\s+/).length>=2;}
+i.addEventListener("input",function(){b.disabled=!okName(i.value);});
+i.focus();b.addEventListener("click",function(){if(!okName(i.value)){alert("Please type your first name and your last name.");return;}S.name=i.value.trim();screenPick();});}
 function grades(){var seen={},out=[];window.__UNITS__.forEach(function(u){if(!seen[u.grade]){seen[u.grade]=1;out.push(u.grade);}});out.sort(function(a,b){return Number(a)-Number(b);});return out;}
 
-function screenPick(){app.innerHTML="";app.appendChild(el('<div><h1>Choose your grade</h1><div class="grid" id="gr"></div><div id="un" style="margin-top:22px"></div><button class="btn" id="st" disabled style="display:none">Start test</button></div>'));
+function screenPick(){modeQuiz(false);app.innerHTML="";app.appendChild(el('<div><h1>Choose your grade</h1><div class="grid" id="gr"></div><div id="un" style="margin-top:22px"></div><button class="btn" id="st" disabled style="display:none">Start test</button></div>'));
 var gr=document.getElementById("gr");grades().forEach(function(g){var t=el('<div class="tile" data-g="'+g+'">Grade '+g+'</div>');gr.appendChild(t);});
 var et=el('<div class="tile tips" id="elhome">English Tips</div>');et.addEventListener("click",function(){window.__FEEDOPEN();});gr.appendChild(et);
 var units=window.__UNITS__;
@@ -250,7 +266,7 @@ function openSection(k){
 }
 
 /* ---------- file sections (Drive PDFs) ---------- */
-function screenFiles(kind,title,sub){
+function screenFiles(kind,title,sub){modeQuiz(false);
   app.innerHTML="";
   app.appendChild(el('<div><h1>'+h(title)+'</h1><p class="muted" style="margin:-8px 0 14px">'+h(sub)+'</p><div id="fl"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div><div id="tch"></div></div>'));
   var bk=back("Back",screenPick);app.firstElementChild.appendChild(bk);
@@ -305,7 +321,7 @@ function askAnswers(p){
 }
 
 /* ---------- quizzes ---------- */
-function screenQuizUnits(){
+function screenQuizUnits(){modeQuiz(false);
   app.innerHTML="";
   app.appendChild(el('<div><h1>Quizzes</h1><p class="muted" style="margin:-8px 0 14px">Pick the unit. 25 questions, one mark each.</p><div id="un2"></div></div>'));
   app.firstElementChild.appendChild(back("Back",screenPick));
@@ -315,14 +331,14 @@ function screenQuizUnits(){
   var g=el('<div class="grid"></div>');
   list.forEach(function(u){
     var t=el('<div class="tile" data-u="'+u.unit+'">Unit '+u.unit+'<small>'+h(u.title)+'</small></div>');
-    t.addEventListener("click",function(){S.unit=u.unit;S.hw=0;startQuiz();});
+    t.addEventListener("click",function(){unitIntro(u,0);});
     g.appendChild(t);
   });
   un.appendChild(g);
 }
 
 /* ---------- homework ---------- */
-function screenHomework(){
+function screenHomework(){modeQuiz(false);
   app.innerHTML="";
   app.appendChild(el('<div><h1>Homework</h1><p class="muted" style="margin:-8px 0 14px">Answer in the app, then do the written part in your notebook.</p><div id="hwbox"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div></div>'));
   app.firstElementChild.appendChild(back("Back",screenPick));
@@ -335,7 +351,7 @@ function screenHomework(){
       var g=el('<div class="grid"></div>');
       hw.forEach(function(u){
         var t=el('<div class="tile">Unit '+u.unit+'<small>'+h(u.title)+' - '+u.count+' questions</small></div>');
-        t.addEventListener("click",function(){startHW(u.unit);});
+        t.addEventListener("click",function(){unitIntro(u,1);});
         g.appendChild(t);
       });
       host.appendChild(g);
@@ -355,11 +371,23 @@ function screenHomework(){
     document.getElementById("hwbox").innerHTML='<p class="muted">Could not load the homework. Please try again.</p>';
   }).getGradeFiles(S.grade);
 }
+function unitIntro(u,isHW){
+  modeQuiz(false);
+  var n=u.count||25;
+  var mins=Math.max(4,Math.round(n*0.4));
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>Unit '+u.unit+'</h1><p class="muted" style="margin:-6px 0 16px">'+h(u.title)+'</p><div class="card"><div class="meta"><div><b>'+n+'</b><span>questions</span></div><div><b>'+mins+' min</b><span>about</span></div><div><b>1</b><span>mark each</span></div></div></div><button class="btn" id="sgo">Start</button></div>'));
+  app.firstElementChild.appendChild(back("Back",isHW?screenHomework:screenQuizUnits));
+  document.getElementById("sgo").addEventListener("click",function(){
+    S.unit=u.unit;
+    if(isHW){S.hw=1;startHW(u.unit);}else{S.hw=0;startQuiz();}
+  });
+}
 function startHW(unit){S.unit=unit;app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
 google.script.run.withSuccessHandler(function(q){S.quiz=q;S.idx=0;S.answers=[];S.hw=1;if(!q.questions.length){alert("This homework is not ready yet.");return;}screenQ();}).withFailureHandler(function(e){alert("Could not load the homework. Please try again.");}).getQuiz(S.grade,unit,"hw");}
 
 /* ---------- videos ---------- */
-function screenVideosMenu(){
+function screenVideosMenu(){modeQuiz(false);
   var v=(window.__VIDEOS__&&window.__VIDEOS__[String(S.grade)])||{units:[],story:[]};
   app.innerHTML="";
   app.appendChild(el('<div><h1>Grade '+S.grade+' videos</h1><div class="grid" style="grid-template-columns:1fr" id="vm"></div></div>'));
@@ -401,25 +429,33 @@ document.getElementById("vbk2").addEventListener("click",function(){screenVideoL
 /* ---------- quiz flow ---------- */
 function startQuiz(){app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
 google.script.run.withSuccessHandler(function(q){S.quiz=q;S.idx=0;S.answers=[];if(!q.questions.length){alert("This unit is not ready yet.");return;}screenQ();}).withFailureHandler(function(e){alert("Could not load the test. Please try again.");screenQuizUnits();}).getQuiz(S.grade,S.unit);}
-function screenQ(){var q=S.quiz.questions[S.idx];app.innerHTML="";
+function screenQ(){modeQuiz(true);var q=S.quiz.questions[S.idx];app.innerHTML="";
 var total=S.quiz.questions.length;
 var passHtml="";if(q.p&&(S.idx===0||S.quiz.questions[S.idx-1].p!==q.p)){passHtml='<div class="card pass"><div class="muted" style="margin-bottom:8px">Read the passage, then answer.</div><div class="ptext">'+h(q.p)+'</div></div>';}
-app.appendChild(el('<div><div class="prog">Question '+(S.idx+1)+" of "+total+'</div><div class="bar"><i style="width:'+Math.round((S.idx)/total*100)+'%"></i></div>'+passHtml+'<div class="card"><div class="qtext">'+h(q.q)+'</div><div id="opts"></div></div><button class="btn" id="nx" disabled>'+(S.idx===total-1?"Finish":"Next")+'</button></div>'));
+app.appendChild(el('<div><div class="prog">Question '+(S.idx+1)+" of "+total+'</div><div class="bar"><i style="width:'+Math.round((S.idx)/total*100)+'%"></i></div>'+passHtml+'<div class="card"><div class="qtext">'+h(q.q)+'</div><div id="opts"></div></div><div class="qnav"><button class="qbtn" id="qback"'+(S.idx===0?' disabled':'')+'>Back</button><button class="qbtn" id="qexit">Exit</button></div><button class="btn" id="nx" disabled>'+(S.idx===total-1?"Finish":"Next")+'</button></div>'));
+document.getElementById("qback").addEventListener("click",function(){if(S.idx>0){S.idx--;screenQ();}});
+document.getElementById("qexit").addEventListener("click",function(){if(confirm("Leave the test? Your answers will not be sent.")){modeQuiz(false);if(S.hw){screenHomework();}else{screenQuizUnits();}}});
 var opts=document.getElementById("opts");var keys=["A","B","C","D"];
 q.o.forEach(function(txt,ii){var b=el('<button class="opt"><span class="k">'+keys[ii]+'</span><span>'+h(txt)+'</span></button>');b.addEventListener("click",function(){S.answers[S.idx]=keys[ii];[].forEach.call(opts.children,function(c){c.classList.remove("sel");});b.classList.add("sel");document.getElementById("nx").disabled=false;});opts.appendChild(b);});
-document.getElementById("nx").addEventListener("click",function(){if(S.idx<total-1){S.idx++;screenQ();}else{if(S.hw&&S.quiz.writing&&S.quiz.writing.length){screenWriting();}else{finish();}}});}
-function screenWriting(){var w=S.quiz.writing;app.innerHTML="";
+document.getElementById("nx").addEventListener("click",function(){
+  if(S.idx<total-1){S.idx++;screenQ();return;}
+  var answered=S.answers.filter(function(a){return !!a;}).length;
+  if(!confirm("Submit your answers now?\n\nYou answered "+answered+" of "+total+"."))return;
+  if(S.hw&&S.quiz.writing&&S.quiz.writing.length){screenWriting();}else{finish();}
+});}
+function screenWriting(){modeQuiz(false);var w=S.quiz.writing;app.innerHTML="";
 var lis=w.map(function(x){return '<li><div class="qline">'+x.n+". "+h(x.q)+'</div></li>';}).join("");
 var mk=w.length+(w.length===1?" item":" items")+" · "+w.reduce(function(s,x){return s+(Number(x.m)||1);},0)+" marks on paper";
 app.appendChild(el('<div><div class="prog">On paper</div><div class="card"><div class="qtext">Answer these in your notebook and bring them to class.</div><div class="muted" style="margin-top:10px">'+mk+". Marked by your teacher, not by the app."+'</div><ul class="wrong">'+lis+'</ul></div><button class="btn" id="fin">See my score</button></div>'));
 document.getElementById("fin").addEventListener("click",function(){finish();});}
-function finish(){app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Sending your answers...</div></div></div>'));
+function finish(){modeQuiz(false);app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Sending your answers...</div></div></div>'));
 google.script.run.withSuccessHandler(function(r){if(r&&r.error){alert(r.error);screenName();return;}screenDone(r);}).withFailureHandler(function(e){alert("Could not send your answers. Please try again.");screenQ();}).submitResult(S.name,S.grade,S.unit,S.answers,S.hw?"hw":"quiz");}
 function bandText(s,t){var p=t?Math.round(s/t*100):0;if(t===25){for(var i=0;i<BANDS.length;i++){if(s>=BANDS[i][0]&&s<=BANDS[i][1])return BANDS[i][2];}}if(p>=96)return BANDS[0][2];if(p>=84)return BANDS[1][2];if(p>=64)return BANDS[2][2];if(p>=44)return BANDS[3][2];return BANDS[4][2];}
 function screenDone(r){app.innerHTML="";var pct=r.total?Math.round(r.score/r.total*100):0;
-var wrongHtml="";if(r.corr&&r.corr.length){wrongHtml='<h2>Questions to review</h2><ul class="wrong">'+r.corr.map(function(c){return "<li><div class='qline'>"+c.n+". "+h(c.q)+"</div><div class='yours'>Your answer: "+h(c.yours)+"</div><div class='right'>Correct answer: "+h(c.right)+"</div></li>";}).join("")+"</ul>";}else{wrongHtml='<p class="muted" style="margin-top:14px">All answers correct. Well done!</p>';}
+var wrongHtml="";if(r.corr&&r.corr.length){wrongHtml='<h2>Questions to review</h2><ul class="wrong">'+r.corr.map(function(c){return "<li><div class='qline'>"+c.n+". "+h(c.q)+"</div><div class='yours'>Your answer: "+h(c.yours)+"</div><div class='right'>Correct answer: "+h(c.right)+"</div>"+(c.why?"<div class='why'>Why: "+h(c.why)+"</div>":"")+"</li>";}).join("")+"</ul>";}else{wrongHtml='<p class="muted" style="margin-top:14px">All answers correct. Well done!</p>';}
 var contactHtml='<div class="contact"><h2>Questions about your result?</h2><p>Send a message to Mr. Mohammed Ragab on WhatsApp.</p><a class="wa" href="'+WA_LINK+'" target="_blank" rel="noopener">Chat on WhatsApp</a><div class="qrbox"><img src="data:image/png;base64,'+QR_B64+'" alt="WhatsApp QR code" width="396" height="396"><div class="qrlab">Scan to chat with Mr. Ragab</div></div></div>';
-app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">'+h(r.name)+'</div><div class="score">'+r.score+'<span> / '+r.total+'</span></div><div class="muted">'+pct+'% correct</div>'+((r.attempt&&r.attempt>1)?'<div class="attempt">Attempt '+r.attempt+'</div>':'')+'</div><div class="comment">'+bandText(r.score,r.total)+'</div>'+contactHtml+wrongHtml+'<button class="btn" id="again">Take another test</button></div>'));
+app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">'+h(r.name)+'</div><div class="score">'+r.score+'<span> / '+r.total+'</span></div><div class="muted">'+pct+'% correct</div>'+((r.attempt&&r.attempt>1)?'<div class="attempt">Attempt '+r.attempt+'</div>':'')+'</div><div class="comment">'+bandText(r.score,r.total)+'</div>'+contactHtml+wrongHtml+'<button class="btn" id="retry" style="background:#e8e2ef;color:#3d1a5b;margin-bottom:10px">Try this unit again</button><button class="btn" id="again">Take another test</button></div>'));
+document.getElementById("retry").addEventListener("click",function(){var u=S.unit,hw=S.hw;S.idx=0;S.answers=[];S.quiz=null;S.unit=u;S.hw=hw;if(hw){startHW(u);}else{startQuiz();}});
 document.getElementById("again").addEventListener("click",function(){S.idx=0;S.answers=[];S.quiz=null;screenPick();});}
 
 /* ---------- boot ---------- */
