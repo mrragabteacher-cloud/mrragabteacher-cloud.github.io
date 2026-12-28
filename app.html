@@ -371,7 +371,7 @@ function openFile(x,backKey,fromTitle){
   var body;
   if(isForm){
     body='<div class="card"><p class="muted" style="margin:0 0 12px">This is an online form. It opens in a new tab.</p>'+
-      '<a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff" href="https://docs.google.com/forms/d/'+x.d+'/viewform" target="_blank" rel="noopener">Open the form</a></div>';
+      '<a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff" href="'+(x.u?x.u:('https://docs.google.com/forms/d/'+x.d+'/viewform'))+'" target="_blank" rel="noopener">Open the form</a></div>';
   }else if(isAudio){
     body='<div class="card"><p class="muted" style="margin:0 0 12px">Listening audio. It opens in a new tab.</p>'+
       '<a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff" href="https://drive.google.com/file/d/'+x.d+'/view" target="_blank" rel="noopener">Play the audio</a></div>';
