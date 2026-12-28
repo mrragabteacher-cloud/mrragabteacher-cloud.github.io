@@ -246,10 +246,17 @@ function pickGrade(g){S.grade=g;S.unit=null;document.getElementById("st").disabl
 var SECS=[
   {k:"videos",n:"Videos",d:"Units and stories"},
   {k:"quizzes",n:"Quizzes",d:"One unit, 25 questions"},
+  {k:"form",n:"Unit quizzes",d:"Vocabulary and grammar forms"},
   {k:"exam",n:"Exam Papers",d:"Full papers, questions only"},
   {k:"homework",n:"Homework",d:"Solve it here or on paper"},
   {k:"class",n:"Class",d:"The unit sheet"},
-  {k:"assessment",n:"Assessments",d:"A paper for each unit"}
+  {k:"assessment",n:"Assessments",d:"A paper for each unit"},
+  {k:"book",n:"Unit files",d:"The unit book and handouts"},
+  {k:"sheet",n:"Revision sheets",d:"One revision sheet per unit"},
+  {k:["skills","writing","conv"],n:"Skills & Writing",d:"Skills, writing and conversations"},
+  {k:"deck",n:"Slides",d:"The unit slides, no answers"},
+  {k:["story","extra"],n:"Stories & literature",d:"Story papers and handouts"},
+  {k:"listen",n:"Listening",d:"Listening audio"}
 ];
 function showChoices(){
   var un=document.getElementById("un");un.innerHTML="";
@@ -257,35 +264,57 @@ function showChoices(){
   un.appendChild(el('<h2>What would you like to do?</h2>'));
   var g=el('<div class="grid"></div>');
   SECS.forEach(function(s){
-    var t=el('<div class="tile">'+h(s.n)+'<small>'+h(s.d)+'</small></div>');
+    var t=el('<div class="tile" data-sec="'+[].concat(s.k).join(",")+'">'+h(s.n)+'<small>'+h(s.d)+'</small></div>');
     t.addEventListener("click",function(){openSection(s.k);});
     g.appendChild(t);
   });
   if(String(S.grade)=="9"){var mmb=el('<div class="tile tips">Ministry models<small>15 model papers, questions only</small></div>');mmb.addEventListener("click",function(){window.__MMOPEN();});g.appendChild(mmb);}
   un.appendChild(g);
+  hideEmpty(S.grade);
+}
+function hideSec(key){var t=document.querySelector('[data-sec="'+key+'"]');if(t&&t.parentNode){t.parentNode.removeChild(t);}}
+function hideEmpty(g){
+  var v=(window.__VIDEOS__&&window.__VIDEOS__[String(g)])||{};
+  var hasVid=((v.units||[]).length+(v.story||[]).length+(v.jre||[]).length)>0;
+  if(!hasVid)hideSec("videos");
+  var hasQuiz=(window.__UNITS__||[]).filter(function(u){return String(u.grade)==String(g)&&Number(u.count)>0;}).length>0;
+  if(!hasQuiz)hideSec("quizzes");
+  google.script.run.withSuccessHandler(function(r){
+    SECS.forEach(function(s){
+      if(s.k==="videos"||s.k==="quizzes")return;
+      var n=0;[].concat(s.k).forEach(function(k){n+=((r&&r[k])||[]).length;});
+      if(!n)hideSec([].concat(s.k).join(","));
+    });
+  }).withFailureHandler(function(){}).getGradeFiles(g);
 }
 function openSection(k){
   if(k==="videos"){screenVideosMenu();return;}
   if(k==="quizzes"){screenQuizUnits();return;}
   if(k==="homework"){screenHomework();return;}
-  if(k==="exam"){screenFiles("exam","Exam Papers","Full papers with the marks as on paper. Questions only.");return;}
-  if(k==="class"){screenFiles("class","Class","The unit sheet used in class.");return;}
-  if(k==="assessment"){screenFiles("assessment","Assessments","One assessment paper for each unit. Questions only.");return;}
+  SECS.forEach(function(s){
+    if(String(s.k)!==String(k))return;
+    screenFiles(s.k,s.n,s.d);
+  });
 }
 
 /* ---------- file sections (Drive PDFs) ---------- */
 function screenFiles(kind,title,sub){modeQuiz(false);
+  var kinds=[].concat(kind);
+  var backKey=kinds.join(",");
   app.innerHTML="";
   app.appendChild(el('<div><h1>'+h(title)+'</h1><p class="muted" style="margin:-8px 0 14px">'+h(sub)+'</p><div id="fl"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div></div>'));
-  var bk=back("Back",screenPick);app.firstElementChild.appendChild(bk);
+  var bk=back("Back",function(){screenPick();});app.firstElementChild.appendChild(bk);
   google.script.run.withSuccessHandler(function(r){
     var host=document.getElementById("fl");host.innerHTML="";
-    var items=(r&&r[kind])||[];
+    var items=[],seen={};
+    kinds.forEach(function(k){((r&&r[k])||[]).forEach(function(x){if(x&&x.d&&!seen[x.d]){seen[x.d]=1;items.push(x);}});});
     if(!items.length){host.appendChild(el('<p class="muted">Nothing here yet. It will appear as soon as it is on Drive.</p>'));return;}
+    items.sort(function(a,b){return String(a.t).localeCompare(String(b.t));});
     var g=el('<div class="vlist"></div>');
     items.forEach(function(x){
-      var t=el('<div class="vitem">'+h(x.t)+'</div>');
-      t.addEventListener("click",function(){openFile(x,title);});
+      var tag=(x.m&&x.m.indexOf("form")>=0)?"Quiz form":(x.m&&x.m.indexOf("audio/")===0?"Audio":(x.m&&x.m.indexOf("presentation")>=0?"Slides":(x.m&&x.m.indexOf("wordprocessing")>=0?"Word file":"")));
+      var t=el('<div class="vitem">'+h(x.t)+(tag?'<small>'+tag+'</small>':'')+'</div>');
+      t.addEventListener("click",function(){openFile(x,backKey,title);});
       g.appendChild(t);
     });
     host.appendChild(g);
@@ -293,11 +322,23 @@ function screenFiles(kind,title,sub){modeQuiz(false);
     document.getElementById("fl").innerHTML='<p class="muted">Could not load the list. Please try again.</p>';
   }).getGradeFiles(S.grade);
 }
-function openFile(x,fromTitle){
-  logAct("paper",x.t+" ("+fromTitle+")",x.d);
+function openFile(x,backKey,fromTitle){
   app.innerHTML="";
-  app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://drive.google.com/file/d/'+x.d+'/preview" allowfullscreen></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://drive.google.com/file/d/'+x.d+'/view" target="_blank" rel="noopener">Open in Drive</a><button class="btn" id="fbk2" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
-  document.getElementById("fbk2").addEventListener("click",function(){openSection(fromTitle==="Exam Papers"?"exam":(fromTitle==="Class"?"class":"assessment"));});
+  var isForm=x.m&&x.m.indexOf("form")>=0;
+  var isAudio=x.m&&x.m.indexOf("audio/")===0;
+  var head='<h1>'+h(x.t)+'</h1>';
+  var body;
+  if(isForm){
+    body='<div class="card"><p class="muted" style="margin:0 0 12px">This is an online form. It opens in a new tab.</p>'+
+      '<a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff" href="https://docs.google.com/forms/d/'+x.d+'/viewform" target="_blank" rel="noopener">Open the form</a></div>';
+  }else if(isAudio){
+    body='<div class="card"><p class="muted" style="margin:0 0 12px">Listening audio. It opens in a new tab.</p>'+
+      '<a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff" href="https://drive.google.com/file/d/'+x.d+'/view" target="_blank" rel="noopener">Play the audio</a></div>';
+  }else{
+    body='<div class="player"><iframe src="https://drive.google.com/file/d/'+x.d+'/preview" allowfullscreen></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://drive.google.com/file/d/'+x.d+'/view" target="_blank" rel="noopener">Open in Drive</a>';
+  }
+  app.appendChild(el('<div>'+head+body+'<button class="btn" id="fbk2" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
+  document.getElementById("fbk2").addEventListener("click",function(){openSection(backKey);});
 }
 /* ---------- quizzes ---------- */
 function screenQuizUnits(){modeQuiz(false);
@@ -305,7 +346,7 @@ function screenQuizUnits(){modeQuiz(false);
   app.appendChild(el('<div><h1>Quizzes</h1><p class="muted" style="margin:-8px 0 14px">Pick the unit. 25 questions, one mark each.</p><div id="un2"></div></div>'));
   app.firstElementChild.appendChild(back("Back",screenPick));
   var un=document.getElementById("un2");
-  var list=(window.__UNITS__||[]).filter(function(u){return String(u.grade)==String(S.grade);});
+  var list=(window.__UNITS__||[]).filter(function(u){return String(u.grade)==String(S.grade)&&Number(u.count)>0;});
   if(!list.length){un.appendChild(el('<p class="muted">No quiz for this grade yet.</p>'));return;}
   var g=el('<div class="grid"></div>');
   list.forEach(function(u){
