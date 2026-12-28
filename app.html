@@ -67,6 +67,9 @@ th{background:var(--purple);color:#fff;font-size:13px}
 .player{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin:12px 0}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vlist{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 18px}
+.tabs{display:flex;gap:10px;margin:0 0 14px}
+.tabbtn{flex:1;text-align:center;padding:12px 10px;border-radius:14px;border:2px solid #e3dcec;background:#fff;color:#3a1359;font-weight:800;font-size:16px;cursor:pointer}
+.tabbtn.on{background:#3a1359;color:#fff;border-color:#3a1359}
 .vitem{background:#fff;border:2px solid #e3dcec;border-radius:14px;padding:14px;font-size:16px;font-weight:700;color:var(--purple);line-height:1.35;cursor:pointer}
 .vitem small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:4px}
 .comment{margin:12px 0 0;background:#fffdf3;border:2px solid var(--gold);border-radius:14px;padding:14px;font-size:18px;font-weight:800;color:var(--purple);line-height:1.4;text-align:center}
@@ -246,7 +249,7 @@ function pickGrade(g){S.grade=g;S.unit=null;document.getElementById("st").disabl
 var SECS=[
   {k:"videos",n:"Videos",d:"Units and stories"},
   {k:"quizzes",n:"Quizzes",d:"One unit, 25 questions"},
-  {k:"form",n:"Unit quizzes",d:"Vocabulary and grammar forms"},
+  {k:"form",n:"Quiz forms",d:"Unit and story quizzes"},
   {k:"exam",n:"Exam Papers",d:"Full papers, questions only"},
   {k:"homework",n:"Homework",d:"Solve it here or on paper"},
   {k:"class",n:"Class",d:"The unit sheet"},
@@ -291,6 +294,7 @@ function openSection(k){
   if(k==="videos"){screenVideosMenu();return;}
   if(k==="quizzes"){screenQuizUnits();return;}
   if(k==="homework"){screenHomework();return;}
+  if(k==="form"){screenForms("unit");return;}
   SECS.forEach(function(s){
     if(String(s.k)!==String(k))return;
     screenFiles(s.k,s.n,s.d);
@@ -298,6 +302,43 @@ function openSection(k){
 }
 
 /* ---------- file sections (Drive PDFs) ---------- */
+function screenForms(tab){modeQuiz(false);
+  tab=tab||"unit";
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>Quizzes</h1><p class="muted" style="margin:-8px 0 12px">Online forms. They open in a new tab.</p><div class="tabs" id="ftabs"></div><div id="fl"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div></div>'));
+  app.firstElementChild.appendChild(back("Back",screenPick));
+  var tabs=document.getElementById("ftabs");
+  function drawTabs(hasStory){
+    tabs.innerHTML="";
+    var u=el('<div class="tabbtn'+(tab==="unit"?" on":"")+'">Unit</div>');
+    u.addEventListener("click",function(){screenForms("unit");});
+    tabs.appendChild(u);
+    if(hasStory){
+      var st=el('<div class="tabbtn'+(tab==="story"?" on":"")+'">Story</div>');
+      st.addEventListener("click",function(){screenForms("story");});
+      tabs.appendChild(st);
+    }
+  }
+  drawTabs(false);
+  google.script.run.withSuccessHandler(function(r){
+    var unit=(r&&r.form)||[], story=(r&&r.sform)||[];
+    drawTabs(story.length>0);
+    if(tab==="story"&&!story.length)tab="unit";
+    var items=tab==="story"?story:unit;
+    var host=document.getElementById("fl");host.innerHTML="";
+    if(!items.length){host.appendChild(el('<p class="muted">No quiz forms here yet.</p>'));return;}
+    items.sort(function(a,b){return String(a.t).localeCompare(String(b.t));});
+    var g=el('<div class="vlist"></div>');
+    items.forEach(function(x){
+      var t=el('<div class="vitem">'+h(x.t)+'</div>');
+      t.addEventListener("click",function(){openFile(x,"form","Quizzes");});
+      g.appendChild(t);
+    });
+    host.appendChild(g);
+  }).withFailureHandler(function(){
+    document.getElementById("fl").innerHTML='<p class="muted">Could not load the list. Please try again.</p>';
+  }).getGradeFiles(S.grade);
+}
 function screenFiles(kind,title,sub){modeQuiz(false);
   var kinds=[].concat(kind);
   var backKey=kinds.join(",");
