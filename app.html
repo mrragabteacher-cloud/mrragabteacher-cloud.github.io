@@ -157,6 +157,11 @@ h2{font-size:21px}
 .meta span{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .flab{display:block;font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
 .logo{object-fit:contain;background:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 6px}
+.tabbtn{flex:0 0 auto;background:#f2edf7;color:#3a1359;border:0;border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800}
+.tabbtn.on{background:#3d1a5b;color:#fff}
+.tabbtn span{opacity:.7;margin-left:6px;font-size:12px}
+.nxhint{position:fixed;left:0;right:0;bottom:78px;z-index:9998;font-size:13px;font-weight:800;color:#8a1f1f;text-align:center;margin:0;pointer-events:none}
 .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .pillrow .pill{background:#f2edf7;color:#3a1359;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
 .why{font-size:13.5px;color:#3d1a5b;background:#f3eefb;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.45}</style></head><body>
@@ -190,14 +195,46 @@ function modeQuiz(on){document.body.className=on?"quizmode":"";}
 /* ---------- English Tips: social feed ---------- */
 window.__FEEDOPEN=function(){modeQuiz(false);
   var feed=(window.__FEED__&&window.__FEED__.items)||[];
+  var ser=(window.__EL__&&window.__EL__.series)||[];
   app.innerHTML="";
-  app.appendChild(el('<div><h1>English Tips</h1><p class="muted" style="margin:-8px 0 14px">Tips, cards and short lessons from Mr. Ragab.</p><input id="fq" type="text" placeholder="Search tips, for example: present perfect" autocomplete="off" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:2px solid #e3dcec;border-radius:14px;margin-bottom:12px"><div id="fcount" class="muted" style="font-size:13px;font-weight:700;margin:-4px 0 12px"></div><div id="feed"></div><h2>Video series</h2><div class="elgrid" id="els"></div><button class="btn" id="elbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
+  app.appendChild(el('<div><h1>English Tips</h1><p class="muted" style="margin:-8px 0 14px">Tips, cards and short lessons from Mr. Ragab. Pick a series.</p><div class="tabs" id="ftabs2"></div><input id="fq" type="text" placeholder="Search this series" autocomplete="off" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:2px solid #e3dcec;border-radius:14px;margin:12px 0 8px"><div id="fcount" class="muted" style="font-size:13px;font-weight:700;margin:0 0 12px"></div><div id="feed"></div><button class="btn" id="elbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
   var host=document.getElementById("feed");
+  var tabsHost=document.getElementById("ftabs2");
+  var list=ser.map(function(s,i){return {name:s.name,videos:(s.items||[]).slice(),cards:[]};});
+  function findSeries(n){for(var i=0;i<list.length;i++){if(list[i].name.toLowerCase()===String(n).toLowerCase())return list[i];}return null;}
+  feed.forEach(function(p){
+    var t=String(p.title||"");
+    var nm=/exam\s*trap/i.test(t)?"Exam Trap":(/say it right/i.test(t)?"Say it right":(/fix it/i.test(t)?"Fix It":"English Tips"));
+    var s=findSeries(nm); if(!s){s={name:nm,videos:[],cards:[]};list.push(s);}
+    s.cards.push(p);
+  });
+  var order=["Exam Trap","Fix It","English Tips","Say it right"];
+  list=list.filter(function(s){return s.videos.length||s.cards.length;});
+  list.sort(function(a,b){var ia=order.indexOf(a.name),ib=order.indexOf(b.name);if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib;});
+  var cur=0;
+  function total(s){return s.videos.length+s.cards.length;}
+  function drawTabs(){
+    tabsHost.innerHTML="";
+    list.forEach(function(s,i){
+      var b=el('<button class="tabbtn'+(i===cur?" on":"")+'">'+h(s.name)+'<span>'+total(s)+'</span></button>');
+      b.addEventListener("click",function(){cur=i;drawTabs();drawFeed(document.getElementById("fq").value);});
+      tabsHost.appendChild(b);
+    });
+  }
   function drawFeed(q){
     host.innerHTML="";
+    var s=list[cur]; if(!s){host.appendChild(el('<p class="muted">New tips will appear here.</p>'));return;}
     var needle=String(q||"").trim().toLowerCase();
     var shown=0;
-    feed.forEach(function(p){
+    s.videos.forEach(function(v){
+      var hay=String(v.t||"").toLowerCase();
+      if(needle&&hay.indexOf(needle)<0)return;
+      shown++;
+      var it=el('<div class="vitem s'+cur+'">'+h(v.t)+'</div>');
+      it.addEventListener("click",function(){window.__ELPLAY(v);});
+      host.appendChild(it);
+    });
+    s.cards.forEach(function(p){
       var hay=((p.title||"")+" "+(p.text||"")+" "+(p.date||"")).toLowerCase();
       if(needle&&hay.indexOf(needle)<0)return;
       shown++;
@@ -206,14 +243,13 @@ window.__FEEDOPEN=function(){modeQuiz(false);
       else{card.addEventListener("click",function(){window.__CARDVIEWIMG(p.img,p.title||"");});}
       host.appendChild(card);
     });
-    if(!shown){host.appendChild(el('<p class="muted">No tip matches that word. Try another word.</p>'));}
+    if(!shown){host.appendChild(el('<p class="muted">Nothing in this series matches that word. Try another word or another tab.</p>'));}
     var c=document.getElementById("fcount");
-    if(c)c.textContent=needle?(shown+" of "+feed.length+" tips match"):(feed.length+" tips");
+    if(c)c.textContent=needle?(shown+" of "+total(s)+" in "+s.name+" match"):(total(s)+" in "+s.name);
   }
-  if(feed.length){
-    drawFeed("");
-    var fq=document.getElementById("fq");
-    fq.addEventListener("input",function(){drawFeed(fq.value);});
+  if(list.length){
+    drawTabs();drawFeed("");
+    document.getElementById("fq").addEventListener("input",function(){drawFeed(this.value);});
   }else{
     host.appendChild(el('<p class="muted">New tips will appear here.</p>'));
   }
@@ -541,13 +577,13 @@ google.script.run.withSuccessHandler(function(q){S.quiz=q;S.idx=0;S.answers=[];i
 function screenQ(){modeQuiz(true);var q=S.quiz.questions[S.idx];app.innerHTML="";
 var total=S.quiz.questions.length;
 var passHtml="";if(q.p&&(S.idx===0||S.quiz.questions[S.idx-1].p!==q.p)){passHtml='<div class="card pass"><div class="muted" style="margin-bottom:8px">Read the passage, then answer.</div><div class="ptext">'+h(q.p)+'</div></div>';}
-app.appendChild(el('<div><div class="prog">Question '+(S.idx+1)+" of "+total+'</div><div class="bar"><i style="width:'+Math.round((S.idx)/total*100)+'%"></i></div>'+passHtml+'<div class="card"><div class="qtext">'+h(q.q)+'</div><div id="opts"></div></div><div class="qnav"><button class="qbtn" id="qback"'+(S.idx===0?' disabled':'')+'>Back</button><button class="qbtn" id="qexit">Exit</button></div><button class="btn" id="nx" disabled>'+(S.idx===total-1?"Finish":"Next")+'</button></div>'));
+app.appendChild(el('<div><div class="prog">Question '+(S.idx+1)+" of "+total+'</div><div class="bar"><i style="width:'+Math.round((S.idx)/total*100)+'%"></i></div>'+passHtml+'<div class="card"><div class="qtext">'+h(q.q)+'</div><div id="opts"></div></div><div class="qnav"><button class="qbtn" id="qback"'+(S.idx===0?' disabled':'')+'>Back</button><button class="qbtn" id="qexit">Exit</button></div><div id="nxhint" class="nxhint">Choose an answer to continue.</div><button class="btn" id="nx" disabled>'+(S.idx===total-1?"Finish":"Next")+'</button></div>'));
 document.getElementById("qback").addEventListener("click",function(){if(S.idx>0){S.idx--;screenQ();}});
 document.getElementById("qexit").addEventListener("click",function(){if(confirm("Leave the test? Your answers will not be sent.")){modeQuiz(false);if(S.hw){screenHomework();}else{screenQuizUnits();}}});
 var opts=document.getElementById("opts");var keys=["A","B","C","D"];
 var prevAns=S.answers[S.idx];
-q.o.forEach(function(txt,ii){var b=el('<button class="opt"><span class="k">'+keys[ii]+'</span><span>'+h(txt)+'</span></button>');if(prevAns===keys[ii])b.classList.add("sel");b.addEventListener("click",function(){S.answers[S.idx]=keys[ii];[].forEach.call(opts.children,function(c){c.classList.remove("sel");});b.classList.add("sel");document.getElementById("nx").disabled=false;});opts.appendChild(b);});
-if(prevAns)document.getElementById("nx").disabled=false;
+q.o.forEach(function(txt,ii){var b=el('<button class="opt"><span class="k">'+keys[ii]+'</span><span>'+h(txt)+'</span></button>');if(prevAns===keys[ii])b.classList.add("sel");b.addEventListener("click",function(){S.answers[S.idx]=keys[ii];[].forEach.call(opts.children,function(c){c.classList.remove("sel");});b.classList.add("sel");document.getElementById("nx").disabled=false;var hh=document.getElementById("nxhint");if(hh)hh.style.display="none";});opts.appendChild(b);});
+if(prevAns){document.getElementById("nx").disabled=false;var ph=document.getElementById("nxhint");if(ph)ph.style.display="none";}
 document.getElementById("nx").addEventListener("click",function(){
   if(S.idx<total-1){S.idx++;screenQ();return;}
   var answered=S.answers.filter(function(a){return !!a;}).length;
@@ -594,7 +630,7 @@ function bandText(s,t){var p=t?Math.round(s/t*100):0;if(t===25){for(var i=0;i<BA
 function screenDone(r){app.innerHTML="";var pct=r.total?Math.round(r.score/r.total*100):0;
 var wrongHtml="";if(r.corr&&r.corr.length){wrongHtml='<h2>Your answers and why</h2><ul class="wrong">'+r.corr.map(function(c){return "<li><div class='qline'>"+c.n+". "+h(c.q)+"</div><div class='yours'>Your answer: "+h(c.yours)+"</div><div class='right'>Correct answer: "+h(c.right)+"</div>"+(c.why?"<div class='why'>Why: "+h(c.why)+"</div>":"")+"</li>";}).join("")+"</ul>";}else{wrongHtml='<p class="muted" style="margin-top:14px">All answers correct. Well done!</p>';}
 var contactHtml='<div class="contact"><h2>Questions about your result?</h2><p>Send a message to Mr. Mohammed Ragab on WhatsApp.</p><a class="wa" href="'+WA_LINK+'" target="_blank" rel="noopener">Chat on WhatsApp</a><div class="qrbox"><img src="data:image/png;base64,'+QR_B64+'" alt="WhatsApp QR code" width="396" height="396"><div class="qrlab">Scan to chat with Mr. Ragab</div></div></div>';
-app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">'+h(r.name)++'</div><div class="score">'+r.score+'<span> / '+r.total+'</span></div><div class="muted">'+pct+'% correct</div>'+((r.attempt&&r.attempt>1)?'<div class="attempt">Attempt '+r.attempt+'</div>':'')+'<button class="btn" id="retry0" style="margin-top:14px;background:#e8e2ef;color:#3d1a5b">Try this unit again</button></div><div class="comment">'+bandText(r.score,r.total)+'</div>'+contactHtml+wrongHtml+'<button class="btn" id="retry" style="background:#e8e2ef;color:#3d1a5b;margin-bottom:10px">Try this unit again</button><button class="btn" id="again">Take another test</button></div>'));
+app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">'+h(r.name)+'</div><div class="score">'+r.score+'<span> / '+r.total+'</span></div><div class="muted">'+pct+'% correct</div>'+((r.attempt&&r.attempt>1)?'<div class="attempt">Attempt '+r.attempt+'</div>':'')+'<button class="btn" id="retry0" style="margin-top:14px;background:#e8e2ef;color:#3d1a5b">Try this unit again</button></div><div class="comment">'+bandText(r.score,r.total)+'</div>'+contactHtml+wrongHtml+'<button class="btn" id="retry" style="background:#e8e2ef;color:#3d1a5b;margin-bottom:10px">Try this unit again</button><button class="btn" id="again">Take another test</button></div>'));
 function retryUnit(){var u=S.unit,hw=S.hw;S.idx=0;S.answers=[];S.quiz=null;S.unit=u;S.hw=hw;if(hw){startHW(u);}else{startQuiz();}}
 document.getElementById("retry0").addEventListener("click",retryUnit);
 document.getElementById("retry").addEventListener("click",function(){var u=S.unit,hw=S.hw;S.idx=0;S.answers=[];S.quiz=null;S.unit=u;S.hw=hw;if(hw){startHW(u);}else{startQuiz();}});
