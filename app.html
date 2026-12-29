@@ -231,104 +231,123 @@ function modeQuiz(on){document.body.className=on?"quizmode":"";}
 /* ---------- English Tips: social feed ---------- */
 var ET_CSS='.ets{padding:0}'
 +'.etback{display:inline-flex;align-items:center;gap:6px;width:auto;background:#f2edf7;color:#3d1a5b;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;font-family:inherit;margin:0 0 12px;cursor:pointer;line-height:1}'
-+'.etsub{margin:-6px 0 14px}'
-+'.eltabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}'
-+'.eltabs .tabbtn{width:100%;border:0;background:#f2edf7;color:#3a1359;border-radius:12px;padding:11px 8px;font-size:14px;font-weight:800;text-align:center;line-height:1.2;cursor:pointer}'
-+'.eltabs .tabbtn.on{background:#3d1a5b;color:#fff}'
-+'.eltabs .tabbtn span{display:block;font-size:11.5px;opacity:.75;margin-top:3px}'
-+'#fq{width:100%;box-sizing:border-box;padding:13px 14px;font-size:16px;border:2px solid #e3dcec;border-radius:12px;margin:0 0 8px;font-family:inherit;outline:none;background:#fbfafd}'
++'.etsub{margin:-6px 0 16px}'
++'.etgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}'
++'.etser{background:#fff;border:2px solid #e3dcec;border-left:5px solid #3d1a5b;border-radius:16px;padding:16px 14px;cursor:pointer;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}'
++'.etser.s1{border-left-color:#B03A2E}.etser.s2{border-left-color:#C8A02A}.etser.s3{border-left-color:#17706A}'
++'.etser b{font-size:16px;color:#3d1a5b;line-height:1.25;font-weight:800;display:block}'
++'.etser small{display:block;color:#8a8a93;font-weight:700;font-size:12px;margin-top:10px}'
 +'.etcount{font-size:12.5px;font-weight:800;color:#8a8a93;text-transform:uppercase;letter-spacing:.05em;margin:0 0 14px}'
++'#fq{width:100%;box-sizing:border-box;padding:13px 14px;font-size:16px;border:2px solid #e3dcec;border-radius:12px;margin:0 0 14px;font-family:inherit;outline:none;background:#fbfafd}'
 +'.etsec{margin:0 0 18px}'
 +'.etsech{display:flex;align-items:baseline;justify-content:space-between;font-size:12.5px;font-weight:800;color:#8a8a93;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}'
-+'.etvgrid{display:grid;grid-template-columns:1fr;gap:10px}'
-+'.etv{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e3dcec;border-left:4px solid #3d1a5b;border-radius:14px;padding:12px 14px;cursor:pointer}'
-+'.etv.s1{border-left-color:#B03A2E}.etv.s2{border-left-color:#C8A02A}.etv.s3{border-left-color:#17706A}'
-+'.etv .pl{flex:0 0 32px;height:32px;border-radius:50%;background:#f2edf7;color:#3d1a5b;display:flex;align-items:center;justify-content:center;font-size:11px}'
-+'.etv .vt{font-size:15px;font-weight:800;color:#3d1a5b;line-height:1.3}'
-+'.etcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}'
-+'.etc{background:#fff;border:2px solid #e3dcec;border-radius:14px;overflow:hidden;cursor:pointer}'
-+'.etc img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f3eef8}'
-+'.etct{padding:8px 10px 0;font-size:13px;font-weight:800;color:#3d1a5b;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
-+'.etcd{padding:3px 10px 10px;font-size:11px;color:#8a8a93;font-weight:700}';
-window.__FEEDOPEN=function(){modeQuiz(false);
-  if(!document.getElementById("etcss")){var st=document.createElement("style");st.id="etcss";st.textContent=ET_CSS;document.head.appendChild(st);}
++'.etrow{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e3dcec;border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer}'
++'.etrow .pl{flex:0 0 32px;height:32px;border-radius:50%;background:#f2edf7;color:#3d1a5b;display:flex;align-items:center;justify-content:center;font-size:11px}'
++'.etrow img.thumb{flex:0 0 52px;width:52px;height:52px;border-radius:10px;object-fit:cover;background:#f3eef8;display:block}'
++'.etrow .tt{font-size:15px;font-weight:800;color:#3d1a5b;line-height:1.3}'
++'.etrow .dd{font-size:11.5px;color:#8a8a93;font-weight:700;margin-top:3px}';
+function etCss(){if(!document.getElementById("etcss")){var st=document.createElement("style");st.id="etcss";st.textContent=ET_CSS;document.head.appendChild(st);}}
+function etList(){
   var feed=(window.__FEED__&&window.__FEED__.items)||[];
   var ser=(window.__EL__&&window.__EL__.series)||[];
-  app.innerHTML="";
-  app.appendChild(el('<div class="ets"><button class="etback" id="elbk0" type="button">&#8249; Back</button><h1>English Tips</h1><p class="muted etsub">Short tips from Mr. Ragab. Pick a series.</p><div class="eltabs" id="ftabs2"></div><input id="fq" type="text" placeholder="Search these tips" autocomplete="off"><div id="fcount" class="etcount"></div><div id="feed"></div><button class="btn" id="elbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
-  var host=document.getElementById("feed");
-  var tabsHost=document.getElementById("ftabs2");
-  var list=ser.map(function(s,i){return {name:s.name,videos:(s.items||[]).slice(),cards:[]};});
-  function findSeries(n){for(var i=0;i<list.length;i++){if(list[i].name.toLowerCase()===String(n).toLowerCase())return list[i];}return null;}
+  var list=ser.map(function(s){return {name:s.name,videos:(s.items||[]).slice(),cards:[]};});
+  function find(n){for(var i=0;i<list.length;i++){if(list[i].name.toLowerCase()===String(n).toLowerCase())return list[i];}return null;}
   feed.forEach(function(p){
     var t=String(p.title||"");
     var nm=/exam\s*trap/i.test(t)?"Exam Trap":(/say it right/i.test(t)?"Say it right":(/fix it/i.test(t)?"Fix It":"English Tips"));
-    var s=findSeries(nm); if(!s){s={name:nm,videos:[],cards:[]};list.push(s);}
+    var s=find(nm); if(!s){s={name:nm,videos:[],cards:[]};list.push(s);}
     s.cards.push(p);
   });
   var order=["Exam Trap","Fix It","English Tips","Say it right"];
   list=list.filter(function(s){return s.videos.length||s.cards.length;});
   list.sort(function(a,b){var ia=order.indexOf(a.name),ib=order.indexOf(b.name);if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib;});
-  var cur=0;
-  function total(s){return s.videos.length+s.cards.length;}
-  function drawTabs(){
-    tabsHost.innerHTML="";
-    list.forEach(function(s,i){
-      var b=el('<button class="tabbtn'+(i===cur?" on":"")+'" type="button">'+h(s.name)+'<span>'+total(s)+'</span></button>');
-      b.addEventListener("click",function(){cur=i;drawTabs();drawFeed(document.getElementById("fq").value);});
-      tabsHost.appendChild(b);
-    });
-  }
-  function drawFeed(q){
+  return list;
+}
+function etBack(){try{if(history.state&&history.state.el){history.back();return;}}catch(e){}goPick();}
+window.__ELFLAG=0;
+window.addEventListener("popstate",function(ev){
+  var st=ev.state||{};
+  if(st.el===3){window.__ELPLAY(null,st.si,st.vi,true);}
+  else if(st.el===2){window.__ELSER(st.si,true);}
+  else if(st.el===1){window.__FEEDOPEN(true);}
+  else if(window.__ELFLAG){window.__ELFLAG=0;goPick();}
+});
+window.__FEEDOPEN=function(fromPop){modeQuiz(false);etCss();
+  var list=etList();
+  app.innerHTML="";
+  app.appendChild(el('<div class="ets"><button class="etback" id="elbk0" type="button">&#8249; Back</button><h1>English Tips</h1><p class="muted etsub">Short tips from Mr. Ragab. Pick a series.</p><div class="etgrid" id="elseries"></div></div>'));
+  var host=document.getElementById("elseries");
+  list.forEach(function(s,i){
+    var bits=[];
+    if(s.videos.length)bits.push(s.videos.length+(s.videos.length===1?" video":" videos"));
+    if(s.cards.length)bits.push(s.cards.length+(s.cards.length===1?" tip card":" tip cards"));
+    var t=el('<div class="etser s'+i+'"><b>'+h(s.name)+'</b><small>'+bits.join(" &middot; ")+'</small></div>');
+    t.addEventListener("click",function(){window.__ELSER(i);});
+    host.appendChild(t);
+  });
+  if(!list.length)host.appendChild(el('<p class="muted">New tips will appear here.</p>'));
+  document.getElementById("elbk0").addEventListener("click",etBack);
+  window.__ELFLAG=1;
+  if(!fromPop){try{history.pushState({el:1},"","");}catch(e){}}
+};
+window.__ELSER=function(i,fromPop){modeQuiz(false);etCss();
+  var list=etList(); var s=list[i];
+  if(!s){window.__FEEDOPEN(fromPop);return;}
+  app.innerHTML="";
+  var bits=[];
+  if(s.videos.length)bits.push(s.videos.length+(s.videos.length===1?" video":" videos"));
+  if(s.cards.length)bits.push(s.cards.length+(s.cards.length===1?" tip card":" tip cards"));
+  app.appendChild(el('<div class="ets"><button class="etback" id="elbk0" type="button">&#8249; Back</button><h1>'+h(s.name)+'</h1><p class="muted etsub">'+bits.join(" &middot; ")+'</p><input id="fq" type="text" placeholder="Search this series" autocomplete="off"><div id="fcount" class="etcount"></div><div id="feed"></div><button class="btn" id="elbk" style="background:#e8e2ef;color:#3d1a5b">Back to English Tips</button></div>'));
+  var host=document.getElementById("feed");
+  function draw(q){
     host.innerHTML="";
-    var s=list[cur]; if(!s){host.appendChild(el('<p class="muted">New tips will appear here.</p>'));return;}
     var needle=String(q||"").trim().toLowerCase();
     var shown=0,nv=0,nc=0;
     var vsec=el('<div class="etsec"><div class="etsech"><span>Videos</span><span></span></div><div class="etvgrid"></div></div>');
-    var csec=el('<div class="etsec"><div class="etsech"><span>Tip cards</span><span></span></div><div class="etcgrid"></div></div>');
-    var vg=vsec.querySelector(".etvgrid"), cg=csec.querySelector(".etcgrid");
-    s.videos.forEach(function(v){
+    var csec=el('<div class="etsec"><div class="etsech"><span>Tip cards</span><span></span></div><div class="etvgrid"></div></div>');
+    var vg=vsec.querySelector(".etvgrid"), cg=csec.querySelector(".etvgrid");
+    s.videos.forEach(function(v,vi){
       var hay=String(v.t||"").toLowerCase();
       if(needle&&hay.indexOf(needle)<0)return;
       shown++;nv++;
-      var it=el('<div class="etv s'+cur+'"><span class="pl">&#9654;</span><span class="vt">'+h(v.t)+'</span></div>');
-      it.addEventListener("click",function(){window.__ELPLAY(v);});
+      var it=el('<div class="etrow"><span class="pl">&#9654;</span><span class="tt">'+h(v.t)+'</span></div>');
+      it.addEventListener("click",function(){window.__ELPLAY(v,i,vi);});
       vg.appendChild(it);
     });
     s.cards.forEach(function(p){
       var hay=((p.title||"")+" "+(p.text||"")+" "+(p.date||"")).toLowerCase();
       if(needle&&hay.indexOf(needle)<0)return;
       shown++;nc++;
-      var tile=el('<div class="etc"><img loading="lazy" decoding="async" src="'+p.img+'" alt=""><div class="etct">'+h(p.title||"")+'</div>'+(p.date?'<div class="etcd">'+h(p.date)+'</div>':'')+'</div>');
-      if(p.link){tile.addEventListener("click",function(){logAct("tip",p.title||"English Tip",p.link);window.open(p.link,"_blank");});}
-      else{tile.addEventListener("click",function(){window.__CARDVIEWIMG(p.img,p.title||"");});}
-      cg.appendChild(tile);
+      var it=el('<div class="etrow"><img class="thumb" loading="lazy" decoding="async" src="'+p.img+'" alt=""><span><span class="tt">'+h(p.title||"")+'</span>'+(p.date?'<span class="dd">'+h(p.date)+'</span>':'')+'</span></div>');
+      if(p.link){it.addEventListener("click",function(){logAct("tip",p.title||"English Tip",p.link);window.open(p.link,"_blank");});}
+      else{it.addEventListener("click",function(){window.__CARDVIEWIMG(p.img,p.title||"");});}
+      cg.appendChild(it);
     });
     if(nv){vsec.querySelectorAll(".etsech span")[1].textContent=nv;host.appendChild(vsec);}
     if(nc){csec.querySelectorAll(".etsech span")[1].textContent=nc;host.appendChild(csec);}
-    if(!shown){host.appendChild(el('<p class="muted">No match in this series. Try another word, or open another tab.</p>'));}
+    if(!shown)host.appendChild(el('<p class="muted">Nothing here matches that word. Try another one.</p>'));
     var c=document.getElementById("fcount");
-    if(c)c.textContent=needle?(shown+" of "+total(s)+" in "+s.name+" match"):(total(s)+" in "+s.name);
+    if(c)c.textContent=needle?(shown+" of "+(s.videos.length+s.cards.length)+" match"):"";
   }
-  if(list.length){
-    drawTabs();drawFeed("");
-    document.getElementById("fq").addEventListener("input",function(){drawFeed(this.value);});
-  }else{
-    host.appendChild(el('<p class="muted">New tips will appear here.</p>'));
-  }
-  document.getElementById("elbk0").addEventListener("click",goPick);
-  document.getElementById("elbk").addEventListener("click",goPick);
+  draw("");
+  document.getElementById("fq").addEventListener("input",function(){draw(this.value);});
+  document.getElementById("elbk0").addEventListener("click",etBack);
+  document.getElementById("elbk").addEventListener("click",etBack);
+  window.__ELFLAG=2;
+  if(!fromPop){try{history.pushState({el:2,si:i},"","");}catch(e){}}
 };
-window.__CARDVIEWIMG=function(src,title){
-  var ov=el('<div class="cview"><button class="cclose" aria-label="Close">x</button><img alt=""><div class="clbl">'+h(title||"")+'</div></div>');
-  document.body.appendChild(ov);ov.querySelector("img").src=src;
-  function close(){if(ov.parentNode)ov.parentNode.removeChild(ov);}
-  ov.querySelector(".cclose").addEventListener("click",close);
-  ov.addEventListener("click",function(e){if(e.target===ov)close();});
+window.__ELPLAY=function(x,si,vi,fromPop){modeQuiz(false);
+  if(!x&&si!=null){var s=etList()[si];x=s&&s.videos[vi];}
+  if(!x){window.__ELSER(si,true);return;}
+  app.innerHTML="";
+  app.appendChild(el('<div class="ets"><button class="etback" id="elbk0" type="button">&#8249; Back</button><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://www.youtube.com/embed/'+x.id+'?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://www.youtube.com/watch?v='+x.id+'" target="_blank" rel="noopener">Open on YouTube</a><button class="btn" id="elbk2" style="background:#e8e2ef;color:#3d1a5b">Back to the series</button></div>'));
+  function up(){try{if(history.state&&history.state.el){history.back();return;}}catch(e){}window.__ELSER(si,true);}
+  document.getElementById("elbk0").addEventListener("click",up);
+  document.getElementById("elbk2").addEventListener("click",up);
+  window.__ELFLAG=3;
+  if(!fromPop){try{history.pushState({el:3,si:si,vi:vi},"","");}catch(e){}}
 };
 window.__ELOPEN=window.__FEEDOPEN;window.__OPEN_EL__=window.__FEEDOPEN;
-window.__ELSER=function(i){var d=(window.__EL__&&window.__EL__.series)||[];var s=d[i];if(!s)return;app.innerHTML="";app.appendChild(el('<div><h1>'+h(s.name)+'</h1><div class="vlist" id="elv2"></div><button class="btn" id="elbk3" style="background:#e8e2ef;color:#3d1a5b">Back to English Tips</button></div>'));var v=document.getElementById("elv2");s.items.forEach(function(x){var t=el('<div class="vitem s'+i+'">'+h(x.t)+'</div>');t.addEventListener("click",function(){window.__ELPLAY(x);});v.appendChild(t);});document.getElementById("elbk3").addEventListener("click",function(){window.__FEEDOPEN();});};
-window.__ELPLAY=function(x){app.innerHTML="";app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://www.youtube.com/embed/'+x.id+'?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://www.youtube.com/watch?v='+x.id+'" target="_blank" rel="noopener">Open on YouTube</a><button class="btn" id="elbk2" style="background:#e8e2ef;color:#3d1a5b">Back to English Tips</button></div>'));document.getElementById("elbk2").addEventListener("click",function(){window.__FEEDOPEN();});};
 
 /* ---------- Ministry models (Grade 9) ---------- */
 window.__MMOPEN=function(){app.innerHTML="";app.appendChild(el('<div><h1>Ministry models</h1><p class="muted" style="margin:-6px 0 16px">Grade 9 - first term 2026/2027. 15 model papers, 315 questions. Questions only.</p><div class="elgrid" id="mml"></div><button class="btn" id="mmbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));var host=document.getElementById("mml");[{n:"Guidance Models Workbook",d:"15 papers, 315 questions",u:"https://mrmohamedragab.bsite.net/g9-ministry-models-workbook.pdf"}].forEach(function(x){var a=el('<a class="elbtn s0" target="_blank" rel="noopener" href="'+x.u+'" style="display:block;text-decoration:none">'+h(x.n)+'<small>'+h(x.d)+'</small></a>');a.addEventListener("click",function(){logAct("paper",x.n,x.u);});host.appendChild(a);});document.getElementById("mmbk").addEventListener("click",goPick);};
