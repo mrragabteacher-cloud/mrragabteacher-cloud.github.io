@@ -319,7 +319,8 @@ window.__ELSER=function(i,fromPop){modeQuiz(false);etCss();
       var hay=((p.title||"")+" "+(p.text||"")+" "+(p.date||"")).toLowerCase();
       if(needle&&hay.indexOf(needle)<0)return;
       shown++;nc++;
-      var it=el('<div class="etrow"><img class="thumb" loading="lazy" decoding="async" src="'+p.img+'" alt=""><span><span class="tt">'+h(p.title||"")+'</span>'+(p.date?'<span class="dd">'+h(p.date)+'</span>':'')+'</span></div>');
+      var thumb=String(p.img||"").replace(/=w\d+$/,"=w200");
+      var it=el('<div class="etrow"><img class="thumb" loading="lazy" decoding="async" width="52" height="52" src="'+thumb+'" alt=""><span><span class="tt">'+h(p.title||"")+'</span>'+(p.date?'<span class="dd">'+h(p.date)+'</span>':'')+'</span></div>');
       if(p.link){it.addEventListener("click",function(){logAct("tip",p.title||"English Tip",p.link);window.open(p.link,"_blank");});}
       else{it.addEventListener("click",function(){try{history.pushState({el:4,si:i},"","");}catch(e){}window.__CARDVIEWIMG(p.img,p.title||"");});}
       cg.appendChild(it);
