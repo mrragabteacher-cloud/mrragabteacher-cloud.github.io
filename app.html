@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><!--APPVER:1798585571192--><head><meta charset="utf-8">
+<!doctype html><html lang="en"><!--APPVER:1798587022922--><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -204,7 +204,7 @@ body.psmode .top,body.psmode .wrap,body.psmode .foot,body.psmode .wm,body.psmode
 .pillrow .pill{background:#f2edf7;color:#3a1359;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
 .why{font-size:13.5px;color:#3d1a5b;background:#f3eefb;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.45}</style></head><body>
 <div class="wm" aria-hidden="true"><img src="icon-192.png" alt=""></div><div class="top"><div class="hd"><img class="logo" src="icon-192.png" alt="MR"><div class="ht"><div class="brand">Mr. Mohammed Ragab</div><div class="tag">English Language Expert &amp; Consultant</div></div></div></div>
-<div class="wrap" id="app"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div><script>(function(){var V=1798585571192;try{fetch(location.pathname+'?probe='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-400'}}).then(function(r){return r.text();}).then(function(t){var m=t.match(/APPVER:(\d+)/);if(!m||m[1]===String(V))return;try{if(sessionStorage.getItem('mrver')===m[1])return;sessionStorage.setItem('mrver',m[1]);}catch(e){}location.replace(location.pathname+'?v='+Date.now());}).catch(function(){});}catch(e){}})();</script><div class="foot"><div style="margin-bottom:6px;color:#fff;font-weight:800">Mr. Mohammed Ragab</div><a href="https://youtube.com/@mrragab.english" target="_blank">YouTube</a><a href="https://www.instagram.com/mrragabenglish" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597899080130" target="_blank">Facebook</a><a href="https://wa.me/201004269559" target="_blank">WhatsApp</a></div><script>
+<div class="wrap" id="app"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div><script>(function(){var V=1798587022922;try{fetch(location.pathname+'?probe='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-400'}}).then(function(r){return r.text();}).then(function(t){var m=t.match(/APPVER:(\d+)/);if(!m||m[1]===String(V))return;try{if(sessionStorage.getItem('mrver')===m[1])return;sessionStorage.setItem('mrver',m[1]);}catch(e){}location.replace(location.pathname+'?v='+Date.now());}).catch(function(){});}catch(e){}})();</script><div class="foot"><div style="margin-bottom:6px;color:#fff;font-weight:800">Mr. Mohammed Ragab</div><a href="https://youtube.com/@mrragab.english" target="_blank">YouTube</a><a href="https://www.instagram.com/mrragabenglish" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597899080130" target="_blank">Facebook</a><a href="https://wa.me/201004269559" target="_blank">WhatsApp</a></div><script>
 var MRAPI='https://script.google.com/macros/s/AKfycbz-B1_12il7SCeDlcYstmNpxM6hMFASbXMpM36xu9dIK9avTeMjg9orTcFkacSHivPy0Q/exec';
 (function(){var n=0;
 function call(name,args,ok,fail){var id='mrcb'+(++n);var s=document.createElement('script');var done=false;
@@ -234,7 +234,7 @@ function modeQuiz(on){document.body.className=on?"quizmode":"";}
 /* ---------- English Tips: social feed ---------- */
 var ET_CSS='.ets{padding:0}'
 +'.etback{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9998;width:auto;min-width:132px;min-height:58px;padding:16px 26px;border-radius:999px;background:#3d1a5b;color:#fff;border:0;font-size:17px;font-weight:800;font-family:inherit;box-shadow:0 6px 18px rgba(38,13,61,.30);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1}'
-+'.ets{padding-bottom:104px}'
++'.ets{padding-bottom:160px}'
 +'#elbk,#gbk{display:none}'
 +'.etsub{margin:-6px 0 16px}'
 +'.etgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}'
@@ -712,7 +712,37 @@ function screenVideosMenu(){modeQuiz(false);
   var stc=(v.story||[]).reduce(function(s,x){return s+x.items.length;},0);
   if(stc){var sb=el('<div class="tile">Stories<small>'+stc+' story chapters</small></div>');sb.addEventListener("click",function(){screenVideoList("story");});g.appendChild(sb);}
 }
+function screenStoryBooks(){
+  etCss();modeQuiz(false);
+  var v=(window.__VIDEOS__&&window.__VIDEOS__[String(S.grade)])||{units:[],story:[]};
+  var books=v.story||[];
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>Story chapters</h1><p class="muted etsub">Pick a story to see its chapters.</p><div class="etgrid" id="sb"></div></div>'));
+  app.firstElementChild.appendChild(back("Back to videos",screenVideosMenu));
+  var host=document.getElementById("sb");
+  books.forEach(function(b,i){
+    var t=el('<div class="etser s0"><b>'+h(b.name)+'</b><small>'+b.items.length+(b.items.length===1?" chapter":" chapters")+'</small></div>');
+    t.addEventListener("click",function(){screenStoryBook(i);});
+    host.appendChild(t);
+  });
+}
+function screenStoryBook(i){
+  etCss();modeQuiz(false);
+  var v=(window.__VIDEOS__&&window.__VIDEOS__[String(S.grade)])||{units:[],story:[]};
+  var b=(v.story||[])[i];
+  if(!b){screenVideoList("story");return;}
+  app.innerHTML="";
+  app.appendChild(el('<div><h1>'+h(b.name)+'</h1><p class="muted etsub">'+b.items.length+(b.items.length===1?" chapter":" chapters")+'</p><div class="etgrid" id="ch"></div></div>'));
+  app.firstElementChild.appendChild(back("Back to the stories",function(){screenVideoList("story");}));
+  var host=document.getElementById("ch");
+  b.items.forEach(function(x,k){
+    var t=el('<div class="etnum s0"><b>Chapter '+(k+1)+'</b><small>'+h(x.t)+'</small></div>');
+    t.addEventListener("click",function(){window.__VBACK=function(){screenStoryBook(i);};playVideo(x);});
+    host.appendChild(t);
+  });
+}
 function screenVideoList(which){
+  if(which==="story"){screenStoryBooks();return;}
   var v=(window.__VIDEOS__&&window.__VIDEOS__[String(S.grade)])||{units:[],story:[]};
   app.innerHTML="";
   app.appendChild(el('<div><h1>'+(which==="units"?"Unit videos":"Story chapters")+'</h1><div id="vlist"></div></div>'));
@@ -732,12 +762,12 @@ function screenVideoList(which){
     (v.story||[]).forEach(function(g){list.appendChild(el('<h3 class="book">'+h(g.name)+'</h3>'));var gg=el('<div class="vlist"></div>');g.items.forEach(function(x){gg.appendChild(vlink(x));});list.appendChild(gg);});
   }
 }
-function vlink(x){var t=el('<div class="vitem">'+h(x.t)+'</div>');t.addEventListener("click",function(){playVideo(x);});return t;}
+function vlink(x){var t=el('<div class="vitem">'+h(x.t)+'</div>');t.addEventListener("click",function(){window.__VBACK=null;playVideo(x);});return t;}
 function dlink(x){var t=el('<div class="vitem">'+h(x.t)+'</div>');t.addEventListener("click",function(){playDrive(x);});return t;}
 function playDrive(x){logAct("video",x.t,x.d);app.innerHTML="";app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://drive.google.com/file/d/'+x.d+'/preview" allow="autoplay" allowfullscreen></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://drive.google.com/file/d/'+x.d+'/view" target="_blank" rel="noopener">Open in Drive</a><button class="btn" id="vbk3" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));document.getElementById("vbk3").addEventListener("click",function(){screenVideoList("units");});}
 function playVideo(x){logAct("video",x.t,x.id);app.innerHTML="";
 app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="https://www.youtube.com/embed/'+x.id+'?rel=0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://www.youtube.com/watch?v='+x.id+'" target="_blank" rel="noopener">Open on YouTube</a><button class="btn" id="vbk2" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
-document.getElementById("vbk2").addEventListener("click",function(){screenVideoList("units");});}
+document.getElementById("vbk2").addEventListener("click",function(){var f=window.__VBACK;window.__VBACK=null;if(f){f();}else{screenVideoList("units");}});}
 
 /* ---------- quiz flow ---------- */
 function startQuiz(){clearPsheet();app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
