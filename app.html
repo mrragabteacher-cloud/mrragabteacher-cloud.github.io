@@ -141,6 +141,32 @@ h2{font-size:21px}
 .elgrid{grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px}
 .cthumb{flex:0 0 22%;max-width:230px}
 .score{font-size:64px}
+}#psheet{display:none}
+@media print{
+@page{size:A4;margin:11mm 12mm 12mm}
+html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+body.psmode .top,body.psmode .wrap,body.psmode .foot,body.psmode .wm,body.psmode #gate,body.psmode .nxhint,body.psmode #nx,body.psmode .sres{display:none !important}
+#psheet{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:8.4pt;line-height:1.16}
+.pshead{display:flex;align-items:center;gap:2.6mm;background:#3A1359;color:#fff;padding:2.1mm 3mm;border-radius:1.4mm}
+.pslogo{width:9.4mm;height:9.4mm;border-radius:50%;object-fit:contain;background:#fff}
+.pswho b{display:block;font-size:11.4pt;letter-spacing:.2px;color:#fff}
+.pswho span{display:block;font-size:7.2pt;color:#F0D77B;margin-top:.4mm}
+.psgold{height:.9mm;background:#D4AF37;margin:0 0 2.2mm}
+#psheet h1{font-size:12.4pt;color:#3A1359;margin:0 0 1.5mm}
+.psfacts{width:100%;border-collapse:collapse;margin:0 0 1.8mm}
+.psfacts th,.psfacts td{border:.25mm solid #d9d2e3;padding:.75mm 1.8mm;text-align:left;font-size:8.2pt}
+.psfacts th{background:#f2edf7;color:#3A1359;font-weight:800;width:17mm}
+.psband{background:#fffdf3;border:.45mm solid #D4AF37;border-radius:1.2mm;padding:1.5mm 2.2mm;font-weight:800;color:#3A1359;font-size:8.8pt;margin:0 0 2.2mm}
+#psheet h2{font-size:9.6pt;color:#3A1359;margin:0 0 1.2mm}
+.pslist{list-style:none;margin:0;padding:0}
+.pslist li{border-left:.9mm solid #D4AF37;background:#fdf7e8;border-radius:1mm;padding:.85mm 1.8mm;margin:0 0 .95mm;page-break-inside:avoid;break-inside:avoid}
+.psq{font-weight:800;color:#1d1d1f;font-size:8.4pt}
+.psar{display:flex;flex-wrap:wrap;gap:1mm 6mm;margin-top:.35mm}
+.psy{color:#a3231f;font-weight:700}
+.psr{color:#1d6b2f;font-weight:700}
+.psw{color:#4b3a63;background:#f2edf7;border-radius:.8mm;padding:.55mm 1.4mm;margin-top:.45mm}
+.psnone{font-weight:800;color:#1d6b2f}
+.psfoot{margin-top:2.4mm;padding-top:1.2mm;border-top:.25mm solid #d9d2e3;font-size:7.2pt;color:#6b5b7d;text-align:center}
 }
 .quizmode .top{padding:8px 14px}
 .quizmode .top .logo{width:36px;height:36px;border-width:2px;margin:0;border-radius:50%;object-fit:contain;background:#fff}
@@ -318,7 +344,7 @@ i.focus();
 b.addEventListener("click",function(){if(!okName(i.value)){refresh();return;}S.name=i.value.trim();screenPick();});}
 function grades(){var seen={},out=[];window.__UNITS__.forEach(function(u){if(!seen[u.grade]){seen[u.grade]=1;out.push(u.grade);}});out.sort(function(a,b){return Number(a)-Number(b);});return out;}
 
-function screenPick(){modeQuiz(false);
+function screenPick(){clearPsheet();modeQuiz(false);
 if(!(window.__UNITS__||[]).length){
   app.innerHTML="";
   app.appendChild(el('<div><h1>Choose your grade</h1><div class="card" style="text-align:center" id="grload"><div class="muted">Loading your grades...</div><button class="btn" id="rty" style="margin-top:14px">Try again</button></div></div>'));
@@ -570,7 +596,7 @@ function unitIntro(u,isHW){
     if(isHW){S.hw=1;startHW(u.unit);}else{S.hw=0;startQuiz();}
   });
 }
-function startHW(unit){S.unit=unit;app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
+function startHW(unit){clearPsheet();S.unit=unit;app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
 google.script.run.withSuccessHandler(function(q){S.quiz=q;S.idx=0;S.answers=[];S.hw=1;if(!q.questions.length){alert("This homework is not ready yet.");return;}screenQ();}).withFailureHandler(function(e){alert("The homework did not load. Try again.");}).getQuiz(S.grade,unit,"hw",(/shuffle=demo/.test(location.search)?"demo":""));}
 
 /* ---------- videos ---------- */
@@ -614,9 +640,9 @@ app.appendChild(el('<div><h1>'+h(x.t)+'</h1><div class="player"><iframe src="htt
 document.getElementById("vbk2").addEventListener("click",function(){screenVideoList("units");});}
 
 /* ---------- quiz flow ---------- */
-function startQuiz(){app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
+function startQuiz(){clearPsheet();app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div>'));
 google.script.run.withSuccessHandler(function(q){S.quiz=q;S.idx=0;S.answers=[];if(!q.questions.length){alert("This unit is not ready yet.");return;}screenQ();}).withFailureHandler(function(e){alert("The test did not load. Try again.");screenQuizUnits();}).getQuiz(S.grade,S.unit,(/shuffle=demo/.test(location.search)?"demo":""));}
-function screenQ(){modeQuiz(true);var q=S.quiz.questions[S.idx];app.innerHTML="";
+function screenQ(){modeQuiz(true);clearPsheet();var q=S.quiz.questions[S.idx];app.innerHTML="";
 var total=S.quiz.questions.length;
 var passHtml="";if(q.p&&(S.idx===0||S.quiz.questions[S.idx-1].p!==q.p)){passHtml='<div class="card pass"><div class="muted" style="margin-bottom:8px">Read the passage, then answer.</div><div class="ptext">'+h(q.p)+'</div></div>';}
 app.appendChild(el('<div><div class="prog">Question '+(S.idx+1)+" of "+total+'</div><div class="bar"><i style="width:'+Math.round((S.idx)/total*100)+'%"></i></div>'+passHtml+'<div class="card"><div class="qtext">'+h(q.q)+'</div><div id="opts"></div></div><div class="qnav"><button class="qbtn" id="qback"'+(S.idx===0?' disabled':'')+'>Back</button><button class="qbtn" id="qexit">Exit</button></div><div id="nxhint" class="nxhint">Choose an answer to continue.</div><button class="btn" id="nx" disabled>'+(S.idx===total-1?"Finish":"Next")+'</button></div>'));
@@ -672,10 +698,40 @@ app.appendChild(el('<div><div class="card" style="text-align:center"><div class=
   document.getElementById("hm").addEventListener("click",function(){S.idx=0;S.answers=[];S.quiz=null;screenPick();});
 }
 function bandText(s,t){var p=t?Math.round(s/t*100):0;if(t===25){for(var i=0;i<BANDS.length;i++){if(s>=BANDS[i][0]&&s<=BANDS[i][1])return BANDS[i][2];}}if(p>=96)return BANDS[0][2];if(p>=84)return BANDS[1][2];if(p>=64)return BANDS[2][2];if(p>=56)return BANDS[3][2];if(p>=44)return BANDS[4][2];return BANDS[5][2];}
+function psEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function buildPsheet(r){
+var d=new Date();
+var when=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+var unitLabel=S.hw?('Unit '+S.unit+' homework'):('Unit '+S.unit);
+var pct=r.total?Math.round(r.score/r.total*100):0;
+var items=(r.corr||[]).map(function(c){
+return '<li><div class="psq">'+psEsc(c.n)+'. '+psEsc(c.q)+'</div>'+
+'<div class="psar"><span class="psy">Your answer: '+psEsc(c.yours)+'</span><span class="psr">Correct answer: '+psEsc(c.right)+'</span></div>'+
+(c.why?'<div class="psw">Why: '+psEsc(c.why)+'</div>':'')+'</li>';}).join('');
+var body=items?('<ol class="pslist">'+items+'</ol>'):'<p class="psnone">Every answer is correct.</p>';
+var p=document.getElementById('psheet');
+if(!p){p=document.createElement('div');p.id='psheet';document.body.appendChild(p);}
+p.innerHTML='<div class="pshead"><img class="pslogo" src="icon-192.png" alt=""><div class="pswho"><b>Mr. Mohamed Ragab</b><span>English Language Expert &amp; Consultant</span></div></div>'+
+'<div class="psgold"></div>'+
+'<h1>Test result</h1>'+
+'<table class="psfacts">'+
+'<tr><th>Name</th><td>'+psEsc(r.name)+'</td><th>Grade</th><td>'+psEsc(String(S.grade))+'</td></tr>'+
+'<tr><th>Unit</th><td>'+psEsc(unitLabel)+'</td><th>Date</th><td>'+when+'</td></tr>'+
+'<tr><th>Score</th><td>'+r.score+' / '+r.total+' ('+pct+'%)</td><th>Attempt</th><td>'+((r.attempt&&r.attempt>1)?r.attempt:1)+'</td></tr>'+
+'</table>'+
+'<div class="psband">'+psEsc(bandText(r.score,r.total))+'</div>'+
+'<h2>Questions to work on</h2>'+body+
+'<div class="psfoot">Marked by your teacher, not by the app.</div>';
+}
+function clearPsheet(){var p=document.getElementById('psheet');if(p)p.innerHTML='';}
+window.addEventListener('beforeprint',function(){var p=document.getElementById('psheet');if(p&&p.innerHTML){document.body.classList.add('psmode');}});
+window.addEventListener('afterprint',function(){document.body.classList.remove('psmode');});
 function screenDone(r){app.innerHTML="";var pct=r.total?Math.round(r.score/r.total*100):0;
 var wrongHtml="";if(r.corr&&r.corr.length){wrongHtml='<h2>Your answers and why</h2><ul class="wrong">'+r.corr.map(function(c){return "<li><div class='qline'>"+c.n+". "+h(c.q)+"</div><div class='yours'>Your answer: "+h(c.yours)+"</div><div class='right'>Correct answer: "+h(c.right)+"</div>"+(c.why?"<div class='why'>Why: "+h(c.why)+"</div>":"")+"</li>";}).join("")+"</ul>";}else{wrongHtml='<p class="muted" style="margin-top:14px">Every answer is correct.</p>';}
 var contactHtml='<div class="contact"><h2>Ask about your result</h2><p>Message Mr. Mohammed Ragab on WhatsApp.</p><a class="wa" href="'+WA_LINK+'" target="_blank" rel="noopener">Chat on WhatsApp</a><div class="qrbox"><img src="data:image/png;base64,'+QR_B64+'" alt="WhatsApp QR code" width="396" height="396"><div class="qrlab">Or scan this code to chat</div></div></div>';
-app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">'+h(r.name)+'</div><div class="score">'+r.score+'<span> / '+r.total+'</span></div><div class="muted">'+pct+'% correct</div>'+((r.attempt&&r.attempt>1)?'<div class="attempt">Attempt '+r.attempt+'</div>':'')+'<button class="btn" id="retry0" style="margin-top:14px;background:#e8e2ef;color:#3d1a5b">Try this unit again</button></div><div class="comment">'+bandText(r.score,r.total)+'</div>'+contactHtml+wrongHtml+'<button class="btn" id="retry" style="background:#e8e2ef;color:#3d1a5b;margin-bottom:10px">Try this unit again</button><button class="btn" id="again">Take another test</button></div>'));
+app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">'+h(r.name)+'</div><div class="score">'+r.score+'<span> / '+r.total+'</span></div><div class="muted">'+pct+'% correct</div>'+((r.attempt&&r.attempt>1)?'<div class="attempt">Attempt '+r.attempt+'</div>':'')+'<button class="btn" id="retry0" style="margin-top:14px;background:#e8e2ef;color:#3d1a5b">Try this unit again</button></div><div class="comment">'+bandText(r.score,r.total)+'</div>'+contactHtml+wrongHtml+'<button class="btn" id="retry" style="background:#e8e2ef;color:#3d1a5b;margin-bottom:10px">Try this unit again</button><button class="btn" id="again">Take another test</button><button class="btn" id="printres" style="margin-bottom:10px;background:#D4AF37;color:#2b1740">Print this result</button></div>'));
+buildPsheet(r);
+document.getElementById("printres").addEventListener("click",function(){window.print();});
 function retryUnit(){var u=S.unit,hw=S.hw;S.idx=0;S.answers=[];S.quiz=null;S.unit=u;S.hw=hw;if(hw){startHW(u);}else{startQuiz();}}
 document.getElementById("retry0").addEventListener("click",retryUnit);
 document.getElementById("retry").addEventListener("click",function(){var u=S.unit,hw=S.hw;S.idx=0;S.answers=[];S.quiz=null;S.unit=u;S.hw=hw;if(hw){startHW(u);}else{startQuiz();}});
