@@ -173,11 +173,17 @@ body.psmode .top,body.psmode .wrap,body.psmode .foot,body.psmode .wm,body.psmode
 .quizmode .top .brand{font-size:15px}
 .quizmode .top .tag{display:none}
 .quizmode .wrap{padding-bottom:104px}
-.quizmode #nx{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;z-index:9999;box-shadow:0 -6px 18px rgba(0,0,0,.18);padding:20px 16px calc(20px + env(safe-area-inset-bottom));font-size:19px;min-height:64px}
+.quizmode #nx{position:static;width:100%;margin:0;border-radius:12px;box-shadow:none;padding:16px 14px;font-size:18px;min-height:56px}
 .wm,.wm img{pointer-events:none!important;z-index:0!important}
 .top,.wrap,.foot{position:relative;z-index:1}
 #nx{position:relative;z-index:9999}
-.qnav{display:flex;gap:10px;margin:12px 0 4px}
+.qnav{display:flex;gap:10px;margin:10px 0 0;align-items:stretch}
+.qnav #qback{flex:0 0 34%}
+.qnav #nx{flex:1 1 auto}
+.qexitrow{margin:26px 0 0;padding-top:14px;border-top:1px solid #e8e2ef;text-align:center}
+.qexit{background:none;border:0;color:#8a8a93;font-size:13px;font-weight:700;text-decoration:underline;font-family:inherit;padding:10px 12px;cursor:pointer}
+#nx:disabled{opacity:.5}
+@media (max-height:700px){.quizmode .top{padding:6px 12px}.quizmode .top .logo{width:28px;height:28px}.quizmode .top .brand{font-size:13px}.quizmode .opt{padding:13px 12px;font-size:18px}.quizmode .card{padding:16px}.quizmode .qtext{font-size:20px}.quizmode .prog{font-size:12px;margin-bottom:4px}}
 .qbtn{flex:1;padding:12px;border-radius:12px;border:2px solid #e3dcec;background:#fff;color:#3d1a5b;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
 .qbtn:disabled{opacity:.45}
 .meta{display:flex;gap:16px;justify-content:space-around;text-align:center}
@@ -189,8 +195,8 @@ body.psmode .top,body.psmode .wrap,body.psmode .foot,body.psmode .wm,body.psmode
 .tabbtn{flex:0 0 auto;background:#f2edf7;color:#3a1359;border:0;border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800}
 .tabbtn.on{background:#3d1a5b;color:#fff}
 .tabbtn span{opacity:.7;margin-left:6px;font-size:12px}
-.nxhint{position:fixed;left:0;right:0;bottom:64px;z-index:9998;background:#fff;border-top:1px solid #e8e2ef;padding:9px 12px;font-size:13px;font-weight:800;color:#8a1f1f;text-align:center;margin:0;pointer-events:none}
-.quizmode #app{padding-bottom:150px}
+.nxhint{background:#fffdf3;border:1px solid #eadfc4;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;color:#8a1f1f;text-align:center;margin:12px 0 0;pointer-events:none}
+.quizmode #app{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .pillrow .pill{background:#f2edf7;color:#3a1359;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
 .why{font-size:13.5px;color:#3d1a5b;background:#f3eefb;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.45}</style></head><body>
@@ -645,7 +651,7 @@ google.script.run.withSuccessHandler(function(q){S.quiz=q;S.idx=0;S.answers=[];i
 function screenQ(){modeQuiz(true);clearPsheet();var q=S.quiz.questions[S.idx];app.innerHTML="";
 var total=S.quiz.questions.length;
 var passHtml="";if(q.p&&(S.idx===0||S.quiz.questions[S.idx-1].p!==q.p)){passHtml='<div class="card pass"><div class="muted" style="margin-bottom:8px">Read the passage, then answer.</div><div class="ptext">'+h(q.p)+'</div></div>';}
-app.appendChild(el('<div><div class="prog">Question '+(S.idx+1)+" of "+total+'</div><div class="bar"><i style="width:'+Math.round((S.idx)/total*100)+'%"></i></div>'+passHtml+'<div class="card"><div class="qtext">'+h(q.q)+'</div><div id="opts"></div></div><div class="qnav"><button class="qbtn" id="qback"'+(S.idx===0?' disabled':'')+'>Back</button><button class="qbtn" id="qexit">Exit</button></div><div id="nxhint" class="nxhint">Choose an answer to continue.</div><button class="btn" id="nx" disabled>'+(S.idx===total-1?"Finish":"Next")+'</button></div>'));
+app.appendChild(el('<div><div class="prog">Question '+(S.idx+1)+" of "+total+'</div><div class="bar"><i style="width:'+Math.round((S.idx)/total*100)+'%"></i></div>'+passHtml+'<div class="card"><div class="qtext">'+h(q.q)+'</div><div id="opts"></div></div><div id="nxhint" class="nxhint">Choose an answer to continue.</div><div class="qnav"><button class="qbtn" id="qback"'+(S.idx===0?' disabled':'')+'>Back</button><button class="btn" id="nx" disabled>'+(S.idx===total-1?"Finish":"Next")+'</button></div><div class="qexitrow"><button class="qexit" id="qexit">Exit the test</button></div></div>'));
 document.getElementById("qback").addEventListener("click",function(){if(S.idx>0){S.idx--;screenQ();}});
 document.getElementById("qexit").addEventListener("click",function(){if(confirm("Leave the test? Your answers will not be sent.")){modeQuiz(false);if(S.hw){screenHomework();}else{screenQuizUnits();}}});
 var opts=document.getElementById("opts");var keys=["A","B","C","D"];
