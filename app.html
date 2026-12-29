@@ -229,11 +229,33 @@ function goPick(){if(S.name){screenPick();}else{screenName();}}
 function modeQuiz(on){document.body.className=on?"quizmode":"";}
 
 /* ---------- English Tips: social feed ---------- */
+var ET_CSS='.ets{padding:0}'
++'.etback{display:inline-flex;align-items:center;gap:6px;width:auto;background:#f2edf7;color:#3d1a5b;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;font-family:inherit;margin:0 0 12px;cursor:pointer;line-height:1}'
++'.etsub{margin:-6px 0 14px}'
++'.eltabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}'
++'.eltabs .tabbtn{width:100%;border:0;background:#f2edf7;color:#3a1359;border-radius:12px;padding:11px 8px;font-size:14px;font-weight:800;text-align:center;line-height:1.2;cursor:pointer}'
++'.eltabs .tabbtn.on{background:#3d1a5b;color:#fff}'
++'.eltabs .tabbtn span{display:block;font-size:11.5px;opacity:.75;margin-top:3px}'
++'#fq{width:100%;box-sizing:border-box;padding:13px 14px;font-size:16px;border:2px solid #e3dcec;border-radius:12px;margin:0 0 8px;font-family:inherit;outline:none;background:#fbfafd}'
++'.etcount{font-size:12.5px;font-weight:800;color:#8a8a93;text-transform:uppercase;letter-spacing:.05em;margin:0 0 14px}'
++'.etsec{margin:0 0 18px}'
++'.etsech{display:flex;align-items:baseline;justify-content:space-between;font-size:12.5px;font-weight:800;color:#8a8a93;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}'
++'.etvgrid{display:grid;grid-template-columns:1fr;gap:10px}'
++'.etv{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #e3dcec;border-left:4px solid #3d1a5b;border-radius:14px;padding:12px 14px;cursor:pointer}'
++'.etv.s1{border-left-color:#B03A2E}.etv.s2{border-left-color:#C8A02A}.etv.s3{border-left-color:#17706A}'
++'.etv .pl{flex:0 0 32px;height:32px;border-radius:50%;background:#f2edf7;color:#3d1a5b;display:flex;align-items:center;justify-content:center;font-size:11px}'
++'.etv .vt{font-size:15px;font-weight:800;color:#3d1a5b;line-height:1.3}'
++'.etcgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}'
++'.etc{background:#fff;border:2px solid #e3dcec;border-radius:14px;overflow:hidden;cursor:pointer}'
++'.etc img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f3eef8}'
++'.etct{padding:8px 10px 0;font-size:13px;font-weight:800;color:#3d1a5b;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
++'.etcd{padding:3px 10px 10px;font-size:11px;color:#8a8a93;font-weight:700}';
 window.__FEEDOPEN=function(){modeQuiz(false);
+  if(!document.getElementById("etcss")){var st=document.createElement("style");st.id="etcss";st.textContent=ET_CSS;document.head.appendChild(st);}
   var feed=(window.__FEED__&&window.__FEED__.items)||[];
   var ser=(window.__EL__&&window.__EL__.series)||[];
   app.innerHTML="";
-  app.appendChild(el('<div><h1>English Tips</h1><p class="muted" style="margin:-8px 0 14px">Short tips from Mr. Ragab. Pick a series.</p><div class="tabs" id="ftabs2"></div><input id="fq" type="text" placeholder="Search this series" autocomplete="off" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:2px solid #e3dcec;border-radius:14px;margin:12px 0 8px"><div id="fcount" class="muted" style="font-size:13px;font-weight:700;margin:0 0 12px"></div><div id="feed"></div><button class="btn" id="elbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
+  app.appendChild(el('<div class="ets"><button class="etback" id="elbk0" type="button">&#8249; Back</button><h1>English Tips</h1><p class="muted etsub">Short tips from Mr. Ragab. Pick a series.</p><div class="eltabs" id="ftabs2"></div><input id="fq" type="text" placeholder="Search these tips" autocomplete="off"><div id="fcount" class="etcount"></div><div id="feed"></div><button class="btn" id="elbk" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
   var host=document.getElementById("feed");
   var tabsHost=document.getElementById("ftabs2");
   var list=ser.map(function(s,i){return {name:s.name,videos:(s.items||[]).slice(),cards:[]};});
@@ -252,7 +274,7 @@ window.__FEEDOPEN=function(){modeQuiz(false);
   function drawTabs(){
     tabsHost.innerHTML="";
     list.forEach(function(s,i){
-      var b=el('<button class="tabbtn'+(i===cur?" on":"")+'">'+h(s.name)+'<span>'+total(s)+'</span></button>');
+      var b=el('<button class="tabbtn'+(i===cur?" on":"")+'" type="button">'+h(s.name)+'<span>'+total(s)+'</span></button>');
       b.addEventListener("click",function(){cur=i;drawTabs();drawFeed(document.getElementById("fq").value);});
       tabsHost.appendChild(b);
     });
@@ -261,24 +283,29 @@ window.__FEEDOPEN=function(){modeQuiz(false);
     host.innerHTML="";
     var s=list[cur]; if(!s){host.appendChild(el('<p class="muted">New tips will appear here.</p>'));return;}
     var needle=String(q||"").trim().toLowerCase();
-    var shown=0;
+    var shown=0,nv=0,nc=0;
+    var vsec=el('<div class="etsec"><div class="etsech"><span>Videos</span><span></span></div><div class="etvgrid"></div></div>');
+    var csec=el('<div class="etsec"><div class="etsech"><span>Tip cards</span><span></span></div><div class="etcgrid"></div></div>');
+    var vg=vsec.querySelector(".etvgrid"), cg=csec.querySelector(".etcgrid");
     s.videos.forEach(function(v){
       var hay=String(v.t||"").toLowerCase();
       if(needle&&hay.indexOf(needle)<0)return;
-      shown++;
-      var it=el('<div class="vitem s'+cur+'">'+h(v.t)+'</div>');
+      shown++;nv++;
+      var it=el('<div class="etv s'+cur+'"><span class="pl">&#9654;</span><span class="vt">'+h(v.t)+'</span></div>');
       it.addEventListener("click",function(){window.__ELPLAY(v);});
-      host.appendChild(it);
+      vg.appendChild(it);
     });
     s.cards.forEach(function(p){
       var hay=((p.title||"")+" "+(p.text||"")+" "+(p.date||"")).toLowerCase();
       if(needle&&hay.indexOf(needle)<0)return;
-      shown++;
-      var card=el('<div class="post"><img loading="lazy" decoding="async" width="640" height="640" style="aspect-ratio:1/1;object-fit:cover;height:auto" src="'+p.img+'" alt=""><div class="pbody"><div class="ptitle">'+h(p.title||"")+'</div>'+(p.text?'<div class="ptext2">'+h(p.text)+'</div>':'')+'<div class="pdate">'+h(p.date||"")+'</div></div></div>');
-      if(p.link){card.style.cursor="pointer";card.addEventListener("click",function(){logAct("tip",p.title||"English Tip",p.link);window.open(p.link,"_blank");});}
-      else{card.addEventListener("click",function(){window.__CARDVIEWIMG(p.img,p.title||"");});}
-      host.appendChild(card);
+      shown++;nc++;
+      var tile=el('<div class="etc"><img loading="lazy" decoding="async" src="'+p.img+'" alt=""><div class="etct">'+h(p.title||"")+'</div>'+(p.date?'<div class="etcd">'+h(p.date)+'</div>':'')+'</div>');
+      if(p.link){tile.addEventListener("click",function(){logAct("tip",p.title||"English Tip",p.link);window.open(p.link,"_blank");});}
+      else{tile.addEventListener("click",function(){window.__CARDVIEWIMG(p.img,p.title||"");});}
+      cg.appendChild(tile);
     });
+    if(nv){vsec.querySelectorAll(".etsech span")[1].textContent=nv;host.appendChild(vsec);}
+    if(nc){csec.querySelectorAll(".etsech span")[1].textContent=nc;host.appendChild(csec);}
     if(!shown){host.appendChild(el('<p class="muted">No match in this series. Try another word, or open another tab.</p>'));}
     var c=document.getElementById("fcount");
     if(c)c.textContent=needle?(shown+" of "+total(s)+" in "+s.name+" match"):(total(s)+" in "+s.name);
@@ -289,11 +316,7 @@ window.__FEEDOPEN=function(){modeQuiz(false);
   }else{
     host.appendChild(el('<p class="muted">New tips will appear here.</p>'));
   }
-  var d=(window.__EL__&&window.__EL__.series)||[];
-  var els=document.getElementById("els");
-  d.forEach(function(s,i){var b=el('<div class="elbtn s'+i+'">'+h(s.name)+'<small>'+s.items.length+(s.items.length===1?' video':' videos')+'</small></div>');b.addEventListener("click",function(){window.__ELSER(i);});els.appendChild(b);});
-  var cs=(window.__CARDS__&&window.__CARDS__.sets)||[];
-  if(cs.length){var tc=0;cs.forEach(function(x){tc+=x.cards.length;});var cbt=el('<div class="elbtn s3">Cards<small>'+tc+(tc===1?' card':' cards')+' in '+cs.length+' sets</small></div>');cbt.addEventListener("click",function(){window.__CARDOPEN();});els.appendChild(cbt);}
+  document.getElementById("elbk0").addEventListener("click",goPick);
   document.getElementById("elbk").addEventListener("click",goPick);
 };
 window.__CARDVIEWIMG=function(src,title){
