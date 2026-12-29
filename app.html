@@ -420,7 +420,8 @@ function showChoices(){
   var un=document.getElementById("un");un.innerHTML="";
   var st=document.getElementById("st");st.style.display="none";st.disabled=true;
   un.appendChild(el('<h2>What would you like to do?</h2>'));
-  var g=el('<div class="grid"></div>');
+  un.appendChild(el('<p class="muted" id="secload">Loading your sections...</p>'));
+  var g=el('<div class="grid" id="secgrid" style="visibility:hidden"></div>');
   SECS.forEach(function(s){
     var t=el('<div class="tile" data-sec="'+[].concat(s.k).join(",")+'">'+h(s.n)+'<small>'+h(s.d)+'</small></div>');
     t.addEventListener("click",function(){openSection(s.k);});
@@ -431,7 +432,14 @@ function showChoices(){
   hideEmpty(S.grade);
 }
 function hideSec(key){var t=document.querySelector('[data-sec="'+key+'"]');if(t&&t.parentNode){t.parentNode.removeChild(t);}}
+function revealSecs(){
+  var g=document.getElementById("secgrid");if(g)g.style.visibility="visible";
+  var l=document.getElementById("secload");if(l&&l.parentNode)l.parentNode.removeChild(l);
+  if(window.__SECT){clearTimeout(window.__SECT);window.__SECT=null;}
+}
 function hideEmpty(g){
+  if(window.__SECT)clearTimeout(window.__SECT);
+  window.__SECT=setTimeout(revealSecs,4000);
   var v=(window.__VIDEOS__&&window.__VIDEOS__[String(g)])||{};
   var hasVid=((v.units||[]).length+(v.story||[]).length+(v.jre||[]).length)>0;
   if(!hasVid)hideSec("videos");
@@ -443,7 +451,8 @@ function hideEmpty(g){
       var n=0;[].concat(s.k).forEach(function(k){n+=((r&&r[k])||[]).length;});
       if(!n)hideSec([].concat(s.k).join(","));
     });
-  }).withFailureHandler(function(){}).getGradeFiles(g);
+    revealSecs();
+  }).withFailureHandler(function(){revealSecs();}).getGradeFiles(g);
 }
 function openSection(k){
   if(k==="videos"){screenVideosMenu();return;}
