@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><!--APPVER:1798587146951--><head><meta charset="utf-8">
+<!doctype html><html lang="en"><!--APPVER:1798658995267--><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -204,7 +204,7 @@ body.psmode .top,body.psmode .wrap,body.psmode .foot,body.psmode .wm,body.psmode
 .pillrow .pill{background:#f2edf7;color:#3a1359;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
 .why{font-size:13.5px;color:#3d1a5b;background:#f3eefb;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.45}</style></head><body>
 <div class="wm" aria-hidden="true"><img src="icon-192.png" alt=""></div><div class="top"><div class="hd"><img class="logo" src="icon-192.png" alt="MR"><div class="ht"><div class="brand">Mr. Mohammed Ragab</div><div class="tag">English Language Expert &amp; Consultant</div></div></div></div>
-<div class="wrap" id="app"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div><script>(function(){var V=1798587146951;try{fetch(location.pathname+'?probe='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-400'}}).then(function(r){return r.text();}).then(function(t){var m=t.match(/APPVER:(\d+)/);if(!m||m[1]===String(V))return;try{if(sessionStorage.getItem('mrver')===m[1])return;sessionStorage.setItem('mrver',m[1]);}catch(e){}location.replace(location.pathname+'?v='+Date.now());}).catch(function(){});}catch(e){}})();</script><div class="foot"><div style="margin-bottom:6px;color:#fff;font-weight:800">Mr. Mohammed Ragab</div><a href="https://youtube.com/@mrragab.english" target="_blank">YouTube</a><a href="https://www.instagram.com/mrragabenglish" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597899080130" target="_blank">Facebook</a><a href="https://wa.me/201004269559" target="_blank">WhatsApp</a></div><script>
+<div class="wrap" id="app"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div><script>(function(){var V=1798658995267;try{fetch(location.pathname+'?probe='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-400'}}).then(function(r){return r.text();}).then(function(t){var m=t.match(/APPVER:(\d+)/);if(!m||m[1]===String(V))return;try{if(sessionStorage.getItem('mrver')===m[1])return;sessionStorage.setItem('mrver',m[1]);}catch(e){}location.replace(location.pathname+'?v='+Date.now());}).catch(function(){});}catch(e){}})();</script><div class="foot"><div style="margin-bottom:6px;color:#fff;font-weight:800">Mr. Mohammed Ragab</div><a href="https://youtube.com/@mrragab.english" target="_blank">YouTube</a><a href="https://www.instagram.com/mrragabenglish" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597899080130" target="_blank">Facebook</a><a href="https://wa.me/201004269559" target="_blank">WhatsApp</a></div><script>
 var MRAPI='https://script.google.com/macros/s/AKfycbz-B1_12il7SCeDlcYstmNpxM6hMFASbXMpM36xu9dIK9avTeMjg9orTcFkacSHivPy0Q/exec';
 (function(){var n=0;
 function call(name,args,ok,fail){var id='mrcb'+(++n);var s=document.createElement('script');var done=false;
@@ -499,10 +499,16 @@ function hideEmpty(g){
   }).withFailureHandler(function(){revealSecs();}).getGradeFiles(g);
 }
 function openSection(k){
+  var keys=String(k||"").toLowerCase().split(",").map(function(x){return x.trim();}).filter(Boolean);
+  var alias={form:"quizzes",forms:"quizzes","quiz form":"quizzes","quiz forms":"quizzes","exam papers":"exam",assessments:"assessment"};
+  var norm=keys.map(function(x){return alias[x]||x;});
+  var pick=null;
+  for(var i=0;i<norm.length;i++){for(var j=0;j<SECS.length;j++){if(!pick&&String(SECS[j].k)===norm[i])pick=norm[i];}}
+  if(!pick){backToGrades();return;}
+  k=pick;
   if(k==="videos"){screenVideosMenu();return;}
   if(k==="quizzes"){screenQuizUnits();return;}
   if(k==="homework"){screenHomework();return;}
-  if(k==="form"){screenForms("unit");return;}
   SECS.forEach(function(s){
     if(String(s.k)!==String(k))return;
     screenFiles(s.k,s.n,s.d);
@@ -552,7 +558,7 @@ function screenFiles(kind,title,sub){modeQuiz(false);
   var backKey=kinds.join(",");
   app.innerHTML="";
   app.appendChild(el('<div><h1>'+h(title)+'</h1><p class="muted" style="margin:-8px 0 14px">'+h(sub)+'</p><div id="fl"><div class="card" style="text-align:center"><div class="muted">Loading...</div></div></div></div>'));
-  var bk=back("Back",function(){screenPick();});app.firstElementChild.appendChild(bk);
+  var bk=back("Back",backToGrades);app.firstElementChild.appendChild(bk);
   google.script.run.withSuccessHandler(function(r){
     var host=document.getElementById("fl");host.innerHTML="";
     var items=[],seen={};
@@ -586,8 +592,8 @@ function openFile(x,backKey,fromTitle){
   }else{
     body='<div class="player"><iframe src="https://drive.google.com/file/d/'+x.d+'/preview" allowfullscreen></iframe></div><a class="btn" style="display:block;text-align:center;text-decoration:none;background:#3d1a5b;color:#fff;margin-bottom:10px" href="https://drive.google.com/file/d/'+x.d+'/view" target="_blank" rel="noopener">Open in Drive</a>';
   }
-  app.appendChild(el('<div>'+head+body+'<button class="btn" id="fbk2" style="background:#e8e2ef;color:#3d1a5b">Back</button></div>'));
-  document.getElementById("fbk2").addEventListener("click",function(){openSection(backKey);});
+  app.appendChild(el('<div>'+head+body+'</div>'));
+  app.firstElementChild.appendChild(back("Back",function(){openSection(backKey);}));
 }
 /* ---------- quizzes ---------- */
 function screenQuizUnits(tab){modeQuiz(false);
@@ -793,7 +799,7 @@ document.getElementById("nx").addEventListener("click",function(){
 function screenWriting(){modeQuiz(false);var w=S.quiz.writing;app.innerHTML="";
 var lis=w.map(function(x){return '<li><div class="qline">'+x.n+". "+h(x.q)+'</div></li>';}).join("");
 var mk=w.length+(w.length===1?" item":" items")+" · "+w.reduce(function(s,x){return s+(Number(x.m)||1);},0)+" marks on paper";
-app.appendChild(el('<div><div class="prog">On paper</div><div class="card"><div class="qtext">Answer these in your notebook and bring them to class.</div><div class="muted" style="margin-top:10px">'+mk+". Marked by your teacher, not by the app."+'</div><ul class="wrong">'+lis+'</ul></div><button class="btn" id="fin">See my score</button></div>'));
+app.appendChild(el('<div><div class="prog">On paper</div><div class="card"><div class="qtext">Answer these in your notebook and bring them to class.</div><div class="muted" style="margin-top:10px">'+mk+'</div><ul class="wrong">'+lis+'</ul></div><button class="btn" id="fin">See my score</button></div>'));
 document.getElementById("fin").addEventListener("click",function(){finish();});}
 function finish(){modeQuiz(false);app.innerHTML="";app.appendChild(el('<div><div class="card" style="text-align:center"><div class="muted">Sending your answers...</div><div class="muted" style="margin-top:8px;font-size:13px">Keep this page open.</div></div></div>'));
 google.script.run.withSuccessHandler(function(r){SENT=true;showResult(r);}).withFailureHandler(function(e){recover(0);}).submitResult(S.name,S.grade,S.unit,S.answers,S.hw?"hw":"quiz");}
@@ -851,8 +857,7 @@ p.innerHTML='<div class="pshead"><img class="pslogo" src="icon-192.png" alt=""><
 '<tr><th>Score</th><td>'+r.score+' / '+r.total+' ('+pct+'%)</td><th>Attempt</th><td>'+((r.attempt&&r.attempt>1)?r.attempt:1)+'</td></tr>'+
 '</table>'+
 '<div class="psband">'+psEsc(bandText(r.score,r.total))+'</div>'+
-'<h2>Questions to work on</h2>'+body+
-'<div class="psfoot">Marked by your teacher, not by the app.</div>';
+'<h2>Questions to work on</h2>'+body;
 }
 function clearPsheet(){var p=document.getElementById('psheet');if(p)p.innerHTML='';}
 window.addEventListener('beforeprint',function(){var p=document.getElementById('psheet');if(p&&p.innerHTML){document.body.classList.add('psmode');}});
